@@ -14,11 +14,11 @@ I’m always open to discussion regarding my research interests!
 # Research
 I’m interested in the foundations of diffusion and flow-based generative models and their applications to science, language, and robotics.
 
-## On-Policy Distillation for Robot-Use Reasoning Models
+## On-Policy Distillation for Robot-Use Agents
 - Authors: Eddy Kang, Eric Ge, Sophie Zeng, Jennie Pan
 - Venue: Final Project for CS 2420: Computing at Scale, 2026
 - Links: [code](https://github.com/ericjkge/robot-distillation)
-- Description: On-policy distillation for a recently developed [robotics reasoning model](https://mit-han-lab.github.io/pear-blog/) to reduce latency of chain-of-thought reasoning.
+- Description: On-policy distillation for a recently developed [robot-use LLMl](https://mit-han-lab.github.io/pear-blog/) from 27B to 9B to reduce reasoning latency.
 
 ## Noise-Robust Flow Maps
 - Authors: Eddy Kang, Joanna Kondyllis, Ruben Valenzuela, Puyuan Ye
@@ -36,16 +36,13 @@ I’m interested in the foundations of diffusion and flow-based generative model
 # Projects
 
 ## research-interns
-- Authors: Eddy Kang
 - Links: [code](https://github.com/eddykang06/research-interns)
 - Description: A tmux-based, multi-agent pipeline for running research directions on Slurm cluster.
 
 ## mini-gLM: A Minimal Genomic Language Model
-- Authors: Eddy Kang
 - Links: [code](https://github.com/eddykang06/mini-gLM)
 - Description: An encoder-only linear-attention language model pre-trained on the human genome.
 
 ## Forecasting Drug-Related Emergency Department Visits
-- Authors: Eddy Kang
 - Links: [code](https://github.com/eddykang06/staix26_seasthemoment), [challenge](https://statsupai.org/STAIX2026/challenge.html)
 - Description: A modular XGBoost predictor and feature engineering pipeline for forecasting emergency department visit rates from multimodal public health data.
