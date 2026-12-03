@@ -38,7 +38,8 @@ I’m interested in the foundations of diffusion and flow-based generative model
 ## research-interns
 - Authors: Eddy Kang
 - Links: [code](https://github.com/eddykang06/research-interns)
-- Description: 
+- Description: A tmux-based pipeline for running Runs each research direction as its own coding agent on a Slurm cluster, steered through markdown briefs and coordinated by a lead agent.
+
 ## mini-gLM: A Minimal Genomic Language Model
 - Authors: Eddy Kang
 - Links: [code](https://github.com/eddykang06/mini-gLM)
