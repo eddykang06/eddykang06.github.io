@@ -36,15 +36,15 @@ I’m interested in the foundations of diffusion and flow-based generative model
 # Projects
 
 ## research-interns
-- Authors: Eddy Kan
+- Authors: Eddy Kang
+- Links: [code](https://github.com/eddykang06/research-interns)
+- Description: 
 ## mini-gLM: A Minimal Genomic Language Model
 - Authors: Eddy Kang
-- Venue: In progress, 2026
 - Links: [code](https://github.com/eddykang06/mini-gLM)
 - Description: An encoder-only linear-attention language model pre-trained on the human genome.
 
 ## Forecasting Drug-Related Emergency Department Visits
 - Authors: Eddy Kang
-- Venue: STAI-X Challenge, 2026
 - Links: [code](https://github.com/eddykang06/staix26_seasthemoment), [challenge](https://statsupai.org/STAIX2026/challenge.html)
 - Description: A modular XGBoost predictor and feature engineering pipeline for forecasting emergency department visit rates from multimodal public health data.
