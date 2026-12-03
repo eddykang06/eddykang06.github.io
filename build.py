@@ -61,6 +61,41 @@ def labeled(items):
 
 # ---------- homepage ----------
 
+def cards(text):
+    """Render each `## Title` entry (with Authors/Venue/Links/... bullets) as a paper card."""
+    out = ""
+    for title, body in sections(text, "## ").items():
+        f = labeled(bullets(body))
+        authors = ", ".join(
+            f"<strong>{a}</strong>" if a == OWNER else a
+            for a in (x.strip() for x in f.get("authors", "").split(","))
+            if a
+        )
+        venue, _, year = f.get("venue", "").rpartition(", ")
+        venue_html = f"<em>{inline(venue)}</em>, {year}" if venue else inline(year)
+        image = f.get("image") or "images/placeholder.svg"
+        out += (
+            '      <article class="paper">\n'
+            '        <div class="paper-media">\n'
+            '          <div class="one">\n'
+            f'            <img src="{html.escape(image)}" alt="{html.escape(title)}" width="160" height="160">\n'
+            "          </div>\n"
+            "        </div>\n"
+            '        <div class="paper-info">\n'
+            f'          <span class="papertitle">{inline(title)}</span>\n'
+            f'          <div class="paper-authors">{inline(authors)}</div>\n'
+            f'          <div class="paper-venue">{venue_html}</div>\n'
+        )
+        if f.get("links"):
+            found = re.findall(r"\[([^\]]+)\]\(([^)]+)\)", f["links"])
+            joined = " / ".join(f'<a href="{html.escape(u)}">{html.escape(n)}</a>' for n, u in found)
+            out += f'          <div class="paper-links">{joined}</div>\n'
+        if f.get("description"):
+            out += f'          <p class="paper-desc">{inline(f["description"])}</p>\n'
+        out += "        </div>\n      </article>\n"
+    return out
+
+
 def build_home():
     home = sections(read(CONTENT / "home.md"), "# ")
     for name in ["Bio", "Links", "Research", "Recent News", "Projects"]:
@@ -78,7 +113,9 @@ def build_home():
         for i, link in enumerate(links)
     )
 
-    research = f"          {inline(home['Research'])}\n"
+    blurb, _, rest = home["Research"].partition("\n## ")
+    research = f"          {inline(blurb)}\n"
+    papers = cards("## " + rest) if rest else ""
 
     news = ""
     for item in bullets(home["Recent News"]):
@@ -90,41 +127,12 @@ def build_home():
             "          </div>\n"
         )
 
-    projects = ""
-    for title, body in sections(home["Projects"], "## ").items():
-        f = labeled(bullets(body))
-        authors = ", ".join(
-            f"<strong>{a}</strong>" if a == OWNER else a
-            for a in (x.strip() for x in f.get("authors", "").split(","))
-            if a
-        )
-        venue, _, year = f.get("venue", "").rpartition(", ")
-        venue_html = f"<em>{inline(venue)}</em>, {year}" if venue else inline(year)
-        image = f.get("image") or "images/placeholder.svg"
-        projects += (
-            '      <article class="paper">\n'
-            '        <div class="paper-media">\n'
-            '          <div class="one">\n'
-            f'            <img src="{html.escape(image)}" alt="{html.escape(title)}" width="160" height="160">\n'
-            "          </div>\n"
-            "        </div>\n"
-            '        <div class="paper-info">\n'
-            f'          <span class="papertitle">{inline(title)}</span>\n'
-            f'          <div class="paper-authors">{inline(authors)}</div>\n'
-            f'          <div class="paper-venue">{venue_html}</div>\n'
-        )
-        if f.get("links"):
-            found = re.findall(r"\[([^\]]+)\]\(([^)]+)\)", f["links"])
-            joined = " / ".join(f'<a href="{html.escape(u)}">{html.escape(n)}</a>' for n, u in found)
-            projects += f'          <div class="paper-links">{joined}</div>\n'
-        if f.get("description"):
-            projects += f'          <p class="paper-desc">{inline(f["description"])}</p>\n'
-        projects += "        </div>\n      </article>\n"
+    projects = cards(home["Projects"])
 
     page = read(TEMPLATES / "home.html")
     today = datetime.date.today()
     updated = f"{today:%B} {today.day}, {today.year}"
-    for key, value in [("updated", updated), ("bio", bio), ("links", links), ("research", research), ("news", news), ("projects", projects)]:
+    for key, value in [("updated", updated), ("bio", bio), ("links", links), ("research", research), ("papers", papers), ("news", news), ("projects", projects)]:
         page = page.replace("{{" + key + "}}", value)
     (OUT / "index.html").write_text(page, encoding="utf-8")
 
