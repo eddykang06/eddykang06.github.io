@@ -18,7 +18,7 @@ I’m interested in the foundations of diffusion and flow-based generative model
 - Authors: Eddy Kang, Eric Ge, Sophie Zeng, Jennie Pan
 - Venue: Final Project for CS 2420: Computing at Scale, 2026
 - Links: [code](https://github.com/ericjkge/robot-distillation)
-- Description: On-policy distillation for a recently developed [robot-use LLMl](https://mit-han-lab.github.io/pear-blog/) from 27B to 9B to reduce reasoning latency.
+- Description: On-policy distillation for a recently developed [robot-use LLM](https://mit-han-lab.github.io/pear-blog/) from 27B to 9B to reduce reasoning latency.
 
 ## Noise-Robust Flow Maps
 - Authors: Eddy Kang, Joanna Kondyllis, Ruben Valenzuela, Puyuan Ye
@@ -37,7 +37,7 @@ I’m interested in the foundations of diffusion and flow-based generative model
 
 ## research-interns
 - Links: [code](https://github.com/eddykang06/research-interns)
-- Description: A tmux-based, multi-agent pipeline for running research directions on Slurm cluster.
+- Description: A tmux-based, multi-agent pipeline for running research directions on Slurm clusters.
 
 ## mini-gLM: A Minimal Genomic Language Model
 - Links: [code](https://github.com/eddykang06/mini-gLM)
