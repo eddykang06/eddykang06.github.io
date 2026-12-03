@@ -14,14 +14,6 @@ I’m always open to discussion regarding my research interests!
 # Research
 I’m interested in the foundations of diffusion and flow-based generative models and their applications to science, language, and robotics.
 
-# Recent News
-- Sep 2026: Joined the [AI for Science and Medicine Lab](https://zitniklab.hms.harvard.edu/) at Harvard Medical School.
-- Jun 2026: Started [PRISE](https://uraf.harvard.edu/prise) summer research fellowship at Harvard.
-- Jan 2026: Joined the [van Opijnen Lab](https://www.vanopijnenlab.com/) at Boston Children's Hospital.
-- Sep 2025: Joined the [Bhattacharyya Lab](https://www.bhattacharyyalab.org/) at the Broad Institute.
-- Jun 2025: Started a bioinformatics internship with the [Miller Lab](https://millerlab.omrf.org/) at the Oklahoma Medical Research Foundation.
-
-# Projects
 ## On-Policy Distillation for Robot-Use Reasoning Models
 - Authors: Eddy Kang, Eric Ge, Sophie Zeng, Jennie Pan
 - Venue: Final Project for CS 2420: Computing at Scale, 2026
@@ -34,6 +26,17 @@ I’m interested in the foundations of diffusion and flow-based generative model
 - Links: [code](https://github.com/eddykang06/noise-robust-flowmaps)
 - Description: A novel framework for few-step generation from corrupted training data.
 
+# Recent News
+- Sep 2026: Joined the [AI for Science and Medicine Lab](https://zitniklab.hms.harvard.edu/) at Harvard Medical School.
+- Jun 2026: Started [PRISE](https://uraf.harvard.edu/prise) summer research fellowship at Harvard.
+- Jan 2026: Joined the [van Opijnen Lab](https://www.vanopijnenlab.com/) at Boston Children's Hospital.
+- Sep 2025: Joined the [Bhattacharyya Lab](https://www.bhattacharyyalab.org/) at the Broad Institute.
+- Jun 2025: Started a bioinformatics internship with the [Miller Lab](https://millerlab.omrf.org/) at the Oklahoma Medical Research Foundation.
+
+# Projects
+
+## research-interns
+- Authors: Eddy Kan
 ## mini-gLM: A Minimal Genomic Language Model
 - Authors: Eddy Kang
 - Venue: In progress, 2026

@@ -6,7 +6,7 @@ Personal website: https://eddykang06.github.io
 
 Everything you edit is in `content/`:
 
-- `content/home.md`: the homepage (bio, links, research, news, projects). Keep the `#` headings. Each project is a `##` heading followed by `- Authors:`, `- Venue:`, `- Links:`, `- Description:` lines (optional `- Image: images/name.jpg`).
+- `content/home.md`: the homepage (bio, links, research, news, projects). Keep the `#` headings. Papers go as `##` entries under `# Research` (after the interests paragraph); personal/smaller work goes under `# Projects`. Each entry is a `##` heading followed by `- Authors:`, `- Venue:`, `- Links:`, `- Description:` lines (optional `- Image: images/name.jpg`).
 - `content/blog/*.md`: blog posts with `$...$` / `$$...$$` math. Start from `content/blog/_example.md`. Files starting with `_` are drafts and are not published.
 
 Push to `main` and GitHub Actions runs `build.py` and deploys the site in about a minute.
