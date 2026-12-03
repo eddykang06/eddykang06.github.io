@@ -185,6 +185,7 @@ def build_blog():
         page = (
             template.replace("{{title}}", html.escape(p["title"]))
             .replace("{{date}}", f"{d:%B} {d.day}, {d.year}")
+            .replace("{{slug}}", p["slug"])
             .replace("{{body}}", render_post(p["body"]))
         )
         (out / f"{p['slug']}.html").write_text(page, encoding="utf-8")
@@ -203,6 +204,29 @@ def build_blog():
         if f.is_file() and f.suffix != ".md":
             shutil.copy(f, out / f.name)
 
+    return posts
+
+
+# ---------- search engines ----------
+
+SITE = "https://eddykang06.github.io"
+
+
+def build_seo(posts):
+    urls = [(f"{SITE}/", datetime.date.today()), (f"{SITE}/blog/", posts[0]["date"] if posts else None)]
+    urls += [(f"{SITE}/blog/{p['slug']}.html", p["date"]) for p in posts]
+    entries = "".join(
+        f"  <url><loc>{u}</loc>" + (f"<lastmod>{d.isoformat()}</lastmod>" if d else "") + "</url>\n"
+        for u, d in urls
+    )
+    (OUT / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        f"{entries}</urlset>\n",
+        encoding="utf-8",
+    )
+    (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
+
 
 if __name__ == "__main__":
     if OUT.exists():
@@ -211,5 +235,5 @@ if __name__ == "__main__":
     shutil.copy(ROOT / "stylesheet.css", OUT)
     shutil.copytree(ROOT / "images", OUT / "images")
     build_home()
-    build_blog()
+    build_seo(build_blog())
     print(f"Built site in {OUT}")
