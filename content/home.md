@@ -49,5 +49,5 @@ I’m interested in the foundations of diffusion and flow-based generative model
 - Description: A modular XGBoost predictor and feature engineering pipeline for forecasting emergency department visit rates from multimodal public health data.
 
 # Teaching
+- Spring 2027 - [LS50b](https://ls50.hsites.harvard.edu/): Integrated Science
 - Spring 2026 - [LS50b](https://ls50.hsites.harvard.edu/): Integrated Science
-- Spring 2027 - [LS50b](https://ls50.hsites.harvard.edu/): Integrated Science)

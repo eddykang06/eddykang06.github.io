@@ -164,7 +164,12 @@ def build_home():
     projects = cards(home["Projects"])
 
     # optional: plain `- ...` lines under `# Teaching`, shown as a simple list (links allowed)
-    teaching = "".join(f"          <li>{inline(item)}</li>\n" for item in bullets(home.get("Teaching", "")))
+    teaching = ""
+    for item in bullets(home.get("Teaching", "")):
+        term, sep, course = item.partition(" - ")  # the term before " - " is bolded
+        if sep:
+            item = f"**{term.strip()}** - {course.strip()}"
+        teaching += f"          <li>{inline(item)}</li>\n"
     if teaching:
         teaching = (
             '      <section class="teaching">\n'
