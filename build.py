@@ -163,23 +163,15 @@ def build_home():
 
     projects = cards(home["Projects"])
 
-    # optional: `- Fall 2026: CS 1234: Course Title` lines under `# Teaching`
-    teaching = ""
-    for item in bullets(home.get("Teaching", "")):
-        term, _, course = item.partition(":")
-        teaching += (
-            '          <div class="news-item">\n'
-            f'            <span class="news-date">{html.escape(term.strip())}</span>\n'
-            f'            <span class="news-text">{inline(course)}</span>\n'
-            "          </div>\n"
-        )
+    # optional: plain `- ...` lines under `# Teaching`, shown as a simple list (links allowed)
+    teaching = "".join(f"          <li>{inline(item)}</li>\n" for item in bullets(home.get("Teaching", "")))
     if teaching:
         teaching = (
-            '      <section class="news teaching">\n'
+            '      <section class="teaching">\n'
             "        <h2>Teaching</h2>\n"
-            '        <div class="teaching-list">\n'
+            "        <ul>\n"
             f"{teaching}"
-            "        </div>\n"
+            "        </ul>\n"
             "      </section>\n\n"
         )
 
