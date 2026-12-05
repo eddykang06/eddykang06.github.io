@@ -20,6 +20,10 @@ TEMPLATES = ROOT / "templates"
 OUT = ROOT / "_site"
 OWNER = "Eddy Kang"  # bolded in project author lists
 
+# Free visitor analytics from GoatCounter (https://www.goatcounter.com).
+# Set to the site code you registered there; "" turns analytics off.
+GOATCOUNTER = "eddykang06"
+
 
 def fail(msg):
     raise SystemExit(f"Build failed: {msg}")
@@ -57,6 +61,35 @@ def labeled(items):
         label, _, value = item.partition(":")
         fields[label.strip().lower()] = value.strip()
     return fields
+
+
+# ---------- analytics ----------
+
+def analytics():
+    """GoatCounter tag. Visit the site with #toggle-goatcounter to stop counting your own browser."""
+    if not GOATCOUNTER:
+        return ""
+    return f"""    <script>
+      if (location.hash === '#toggle-goatcounter') {{
+        if (localStorage.getItem('skipgc') === 't') {{
+          localStorage.removeItem('skipgc');
+          alert('GoatCounter will now count visits from this browser.');
+        }} else {{
+          localStorage.setItem('skipgc', 't');
+          alert('GoatCounter will now ignore visits from this browser.');
+        }}
+      }}
+      if (localStorage.getItem('skipgc') === 't') window.goatcounter = {{no_onload: true}};
+    </script>
+    <script data-goatcounter="https://{GOATCOUNTER}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+"""
+
+
+def render(template, **values):
+    page = read(TEMPLATES / template).replace("{{analytics}}", analytics())
+    for key, value in values.items():
+        page = page.replace("{{" + key + "}}", value)
+    return page
 
 
 # ---------- homepage ----------
@@ -97,7 +130,8 @@ def cards(text):
 
 
 def build_home():
-    home = sections(read(CONTENT / "home.md"), "# ")
+    text = re.sub(r"<!--.*?-->", "", read(CONTENT / "home.md"), flags=re.S)  # comments are notes, never shown
+    home = sections(text, "# ")
     for name in ["Bio", "Links", "Research", "Recent News", "Projects"]:
         if name not in home:
             fail(f'content/home.md is missing the "# {name}" heading')
@@ -129,11 +163,32 @@ def build_home():
 
     projects = cards(home["Projects"])
 
-    page = read(TEMPLATES / "home.html")
+    # optional: `- Fall 2026: CS 1234: Course Title` lines under `# Teaching`
+    teaching = ""
+    for item in bullets(home.get("Teaching", "")):
+        term, _, course = item.partition(":")
+        teaching += (
+            '          <div class="news-item">\n'
+            f'            <span class="news-date">{html.escape(term.strip())}</span>\n'
+            f'            <span class="news-text">{inline(course)}</span>\n'
+            "          </div>\n"
+        )
+    if teaching:
+        teaching = (
+            '      <section class="news teaching">\n'
+            "        <h2>Teaching</h2>\n"
+            '        <div class="teaching-list">\n'
+            f"{teaching}"
+            "        </div>\n"
+            "      </section>\n\n"
+        )
+
     today = datetime.date.today()
-    updated = f"{today:%B} {today.day}, {today.year}"
-    for key, value in [("updated", updated), ("bio", bio), ("links", links), ("research", research), ("papers", papers), ("news", news), ("projects", projects)]:
-        page = page.replace("{{" + key + "}}", value)
+    page = render(
+        "home.html",
+        updated=f"{today:%B} {today.day}, {today.year}",
+        bio=bio, links=links, research=research, papers=papers, news=news, projects=projects, teaching=teaching,
+    )
     (OUT / "index.html").write_text(page, encoding="utf-8")
 
 
@@ -179,13 +234,13 @@ def build_blog():
         reverse=True,
     )
 
-    template = read(TEMPLATES / "post.html")
     for p in posts:
         d = p["date"]
-        page = (
-            template.replace("{{title}}", html.escape(p["title"]))
-            .replace("{{date}}", f"{d:%B} {d.day}, {d.year}")
-            .replace("{{body}}", render_post(p["body"]))
+        page = render(
+            "post.html",
+            title=html.escape(p["title"]),
+            date=f"{d:%B} {d.day}, {d.year}",
+            body=render_post(p["body"]),
         )
         (out / f"{p['slug']}.html").write_text(page, encoding="utf-8")
 
@@ -196,7 +251,7 @@ def build_blog():
         )
     else:
         listing = "        <p>No posts yet.</p>\n"
-    (out / "index.html").write_text(read(TEMPLATES / "blog.html").replace("{{posts}}", listing), encoding="utf-8")
+    (out / "index.html").write_text(render("blog.html", posts=listing), encoding="utf-8")
 
     # images and other files saved next to posts
     for f in (CONTENT / "blog").iterdir():

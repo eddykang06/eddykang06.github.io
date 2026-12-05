@@ -459,6 +459,17 @@ h2 {
   line-height: 1.5;
 }
 
+/* Teaching (same rows as news, no scroll box) */
+.teaching-list {
+  margin-top: 10px;
+  border-left: 3px solid var(--accent);
+  padding-left: 16px;
+}
+
+.teaching .news-date {
+  min-width: 96px;
+}
+
 .news-text a,
 .news-text strong {
   font-size: 14px;

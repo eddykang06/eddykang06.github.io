@@ -7,10 +7,16 @@ Personal website: https://eddykang06.github.io
 Everything you edit is in `content/`:
 
 - `content/home.md`: the homepage (bio, links, research, news, projects). Keep the `#` headings. Papers go as `##` entries under `# Research` (after the interests paragraph); personal/smaller work goes under `# Projects`. Each entry is a `##` heading followed by `- Authors:`, `- Venue:`, `- Links:`, `- Description:` lines (optional `- Image: images/name.jpg`).
+- `# Teaching` (end of `content/home.md`): one line per course, `- Fall 2026: STAT 110: Introduction to Probability` (term, then course; links allowed). The section is hidden while empty.
 - `content/blog/*.md`: blog posts with `$...$` / `$$...$$` math. Start from `content/blog/_example.md`. Files starting with `_` are drafts and are not published.
 
 Push to `main` and GitHub Actions runs `build.py` and deploys the site in about a minute.
 To preview locally: `pip install markdown`, run `python build.py`, open `_site/index.html`.
+
+## Analytics
+
+Visits are counted by [GoatCounter](https://www.goatcounter.com) (free, no cookies). The site code is `GOATCOUNTER` at the top of `build.py`; the dashboard is at https://eddykang06.goatcounter.com.
+To keep your own visits out of the counts, open https://eddykang06.github.io/#toggle-goatcounter once in each browser you use (open it again to undo). Local previews are never counted.
 
 ## Credit
 

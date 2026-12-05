@@ -47,3 +47,10 @@ I’m interested in the foundations of diffusion and flow-based generative model
 ## Forecasting Drug-Related Emergency Department Visits
 - Links: [code](https://github.com/eddykang06/staix26_seasthemoment), [challenge](https://statsupai.org/STAIX2026/challenge.html)
 - Description: A modular XGBoost predictor and feature engineering pipeline for forecasting emergency department visit rates from multimodal public health data.
+
+# Teaching
+<!--
+Example (inside this comment, so it never appears on the site). To add a class, copy the next line below the end of this comment and edit it:
+- Fall 2026: STAT 110: Introduction to Probability
+Format is "- Term: Course". Links work too: - Spring 2026: [CS 1810](https://example.com): Machine Learning
+-->
