@@ -3,7 +3,7 @@ I'm a third-year student at Harvard University pursuing a concurrent M.A. in Sta
 I’m currently working on hierarchical diffusion models in the [AI for Science and Medicine Lab](https://zitniklab.hms.harvard.edu/) at Harvard Medical School.
 I previously worked on machine learning for antibiotic response prediction in the [van Opijnen Lab](https://www.vanopijnenlab.com/) at Boston Children's Hospital.
 
-I’m always open to discussion regarding my research interests!
+Please reach out! I'm always open to discussion regarding my research interests!
 
 # Links
 - [Email](mailto:eddykang06@gmail.com)
