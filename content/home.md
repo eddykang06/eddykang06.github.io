@@ -15,17 +15,15 @@ Please reach out! I'm always open to discussion regarding my research interests!
 I’m interested in the foundations of diffusion and flow-based generative models and their applications to science, language, and robotics.
 
 ## On-Policy Distillation for Robot-Use Agents
-- Authors: Eddy Kang, Eric Ge, Sophie Zeng, Jennie Pan
+- Authors: Eddy Kang*, Eric Ge*, Sophie Zeng*, Jennie Pan*
 - Venue: Final Project for CS 2420: Computing at Scale, 2026
 - Links: [code](https://github.com/ericjkge/robot-distillation)
-- Description: On-policy distillation for a recently developed [robot-use LLM](https://mit-han-lab.github.io/pear-blog/) from 27B to 9B to reduce reasoning latency.
 - Abstract: On-policy distillation for a recently developed [robot-use LLM](https://mit-han-lab.github.io/pear-blog/) from 27B to 9B to reduce reasoning latency.
 
 ## Noise-Robust Flow Maps
-- Authors: Eddy Kang, Joanna Kondyllis, Ruben Valenzuela, Puyuan Ye
+- Authors: Eddy Kang*, Joanna Kondyllis*, Ruben Valenzuela*, Puyuan Ye*
 - Venue: Final Project for CS 2243: Algorithms for Data Science, 2026
 - Links: [code](https://github.com/eddykang06/noise-robust-flowmaps)
-- Description: A novel framework for few-step generation from corrupted training data.
 - Abstract: A novel framework for few-step generation from corrupted training data.
 - Image: images/nrfm.png
 

@@ -228,10 +228,12 @@ h2 {
 
 .denoise {
   position: absolute;
+  width: 0;   /* sized by the script while playing; zero otherwise so it can't overflow */
+  height: 0;
   border-radius: 50%;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.25s ease;
+  transition: opacity 0.18s ease-out;
 }
 
 .photo-hint {
@@ -279,6 +281,13 @@ h2 {
 
 .section-header {
   padding: 16px;
+}
+
+/* "* Equal contribution" under the Research blurb (added by build.py when an author has `*`). */
+.equal-note {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: var(--text-muted);
 }
 
 .highlight {
@@ -375,6 +384,9 @@ h2 {
   width: 160px;
   height: 160px;
   position: relative;
+  /* Center non-square thumbnails (e.g. wide figures) vertically in the box. */
+  display: flex;
+  align-items: center;
 }
 
 .one-short,

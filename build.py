@@ -94,16 +94,20 @@ def render(template, **values):
 
 # ---------- homepage ----------
 
+def author(name):
+    """One author on a card: OWNER is bolded; a trailing `*` (equal contribution) stays a literal asterisk."""
+    star = "&#42;" if name.endswith("*") else ""  # an entity, so markdown doesn't read it as emphasis
+    name = name.rstrip("*").strip()
+    return (f"<strong>{name}</strong>" if name == OWNER else name) + star
+
+
 def cards(text):
     """Render each `## Title` entry (with Authors/Venue/Links/... bullets) as a paper card."""
     out = ""
     for title, body in sections(text, "## ").items():
         f = labeled(bullets(body))
-        authors = ", ".join(
-            f"<strong>{a}</strong>" if a == OWNER else a
-            for a in (x.strip() for x in f.get("authors", "").split(","))
-            if a
-        )
+        names = [x.strip() for x in f.get("authors", "").split(",") if x.strip()]
+        authors = ", ".join(author(a) for a in names)
         venue, _, year = f.get("venue", "").rpartition(", ")
         venue_html = f"<em>{inline(venue)}</em>, {year}" if venue else inline(year)
         image = f.get("image") or "images/placeholder.svg"
@@ -153,6 +157,9 @@ def build_home():
 
     blurb, _, rest = home["Research"].partition("\n## ")
     research = f"          {inline(blurb)}\n"
+    # "* Equal contribution" note under the Research blurb, shown when any paper marks an author with `*`
+    starred = any(line.startswith("- Authors:") and "*" in line for line in rest.split("\n"))
+    research_note = '        <p class="equal-note">* Equal contribution</p>\n' if starred else ""
     papers = cards("## " + rest) if rest else ""
 
     news = ""
@@ -188,7 +195,7 @@ def build_home():
     page = render(
         "home.html",
         updated=f"{today:%B} {today.day}, {today.year}",
-        bio=bio, links=links, research=research, papers=papers, news=news, projects=projects, teaching=teaching,
+        bio=bio, links=links, research=research, research_note=research_note, papers=papers, news=news, projects=projects, teaching=teaching,
     )
     (OUT / "index.html").write_text(page, encoding="utf-8")
 
