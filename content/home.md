@@ -25,6 +25,7 @@ I’m interested in the foundations of diffusion and flow-based generative model
 - Venue: Final Project for CS 2243: Algorithms for Data Science, 2026
 - Links: [code](https://github.com/eddykang06/noise-robust-flowmaps)
 - Description: A novel framework for few-step generation from corrupted training data.
+- Image: images/nrfm.png
 
 # Recent News
 - Sep 2026: Joined the [AI for Science and Medicine Lab](https://zitniklab.hms.harvard.edu/) at Harvard Medical School.
