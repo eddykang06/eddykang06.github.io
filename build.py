@@ -119,10 +119,14 @@ def cards(text):
             f'          <div class="paper-authors">{inline(authors)}</div>\n'
             f'          <div class="paper-venue">{venue_html}</div>\n'
         )
-        if f.get("links"):
-            found = re.findall(r"\[([^\]]+)\]\(([^)]+)\)", f["links"])
-            joined = " / ".join(f'<a href="{html.escape(u)}">{html.escape(n)}</a>' for n, u in found)
-            out += f'          <div class="paper-links">{joined}</div>\n'
+        found = re.findall(r"\[([^\]]+)\]\(([^)]+)\)", f.get("links", ""))
+        anchors = [f'<a href="{html.escape(u)}">{html.escape(n)}</a>' for n, u in found]
+        if f.get("abstract"):  # the "abstract" link expands the box below (as on Sarah Liaw's site)
+            anchors.insert(0, '<a href="javascript:void(0)" onclick="this.parentElement.nextElementSibling.classList.toggle(\'open\')">abstract</a>')
+        if anchors:
+            out += f'          <div class="paper-links">{" / ".join(anchors)}</div>\n'
+        if f.get("abstract"):
+            out += f'          <div class="abstract-box"><div class="abstract-content">{inline(f["abstract"])}</div></div>\n'
         if f.get("description"):
             out += f'          <p class="paper-desc">{inline(f["description"])}</p>\n'
         out += "        </div>\n      </article>\n"

@@ -348,6 +348,29 @@ h2 {
   margin: 14px 0 0;
 }
 
+/* Abstract dropdown: the "abstract" link toggles .open (after Sarah Liaw's site). */
+.abstract-box {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease-in-out, opacity 0.4s ease-in-out, margin 0.4s ease-in-out;
+  background: var(--bg-code);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 4px 4px 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.abstract-box.open {
+  max-height: 1500px;
+  opacity: 1;
+  margin-top: 15px;
+}
+
+.abstract-content {
+  padding: 15px;
+}
+
 .one {
   width: 160px;
   height: 160px;
