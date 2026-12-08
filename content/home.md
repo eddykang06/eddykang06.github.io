@@ -55,6 +55,7 @@ I’m interested in the foundations of diffusion and flow-based generative model
 - Links: [code](https://github.com/eddykang06/staix26_seasthemoment), [challenge](https://statsupai.org/STAIX2026/challenge.html)
 - Description: A modular XGBoost predictor and feature engineering pipeline for forecasting emergency department visit rates from multimodal public health data.
 - Image: images/staix-mat-density.webp
+- Hover: images/staix-mat-density.mp4
 
 # Teaching
 - Spring 2027 - [LS50b](https://ls50.hsites.harvard.edu/): Integrated Science
