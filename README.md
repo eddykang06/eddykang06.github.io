@@ -6,7 +6,7 @@ Personal website: https://eddykang06.github.io
 
 Everything you edit is in `content/`:
 
-- `content/home.md`: the homepage (bio, links, research, news, projects). Keep the `#` headings. Papers go as `##` entries under `# Research` (after the interests paragraph); personal/smaller work goes under `# Projects`. Each entry is a `##` heading followed by `- Authors:`, `- Venue:`, `- Links:`, `- Description:` lines (optional `- Image: images/name.jpg`; optional `- Abstract:` adds an expandable "abstract" link). End an author name with `*` (e.g. `Eddy Kang*`) to mark equal contribution; a "* Equal contribution" note then appears under the Research paragraph.
+- `content/home.md`: the homepage (bio, links, research, news, projects). Keep the `#` headings. Papers go as `##` entries under `# Research` (after the interests paragraph); personal/smaller work goes under `# Projects`. Each entry is a `##` heading followed by `- Authors:`, `- Venue:`, `- Links:`, `- Description:` lines (optional `- Image: images/name.jpg`; optional `- Abstract:` adds an expandable "abstract" link; optional `- TLDR:` adds a short TL;DR panel at the top of that dropdown). End an author name with `*` (e.g. `Eddy Kang*`) to mark equal contribution; a "* Equal contribution" note then appears under the Research paragraph.
 - `# Teaching` (end of `content/home.md`): one `- ` line per course, newest first, shown as a plain bulleted list (the term before ` - ` is bolded; markdown links work), e.g. `- Spring 2026 - [LS50b](https://ls50.hsites.harvard.edu/): Integrated Science`. The section is hidden while empty.
 - `content/blog/*.md`: blog posts with `$...$` / `$$...$$` math. Start from `content/blog/_example.md`. Files starting with `_` are drafts and are not published.
 

@@ -141,7 +141,12 @@ def cards(text):
         if anchors:
             out += f'          <div class="paper-links">{" / ".join(anchors)}</div>\n'
         if f.get("abstract"):
-            out += f'          <div class="abstract-box"><div class="abstract-content">{inline(f["abstract"])}</div></div>\n'
+            # optional `- TLDR:` sits as a small panel at the top of the dropdown, above the abstract
+            tldr = (f'<div class="tldr"><span class="tldr-label">TL;DR</span> {inline(f["tldr"])}</div>'
+                    if f.get("tldr") else "")
+            # box (animates its height) > clip (hides content while collapsed) > panel (the visible dropdown)
+            out += (f'          <div class="abstract-box"><div class="abstract-clip"><div class="abstract-panel">'
+                    f'{tldr}<div class="abstract-content">{inline(f["abstract"])}</div></div></div></div>\n')
         if f.get("description"):
             out += f'          <p class="paper-desc">{inline(f["description"])}</p>\n'
         out += "        </div>\n      </article>\n"
