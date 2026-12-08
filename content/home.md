@@ -42,6 +42,7 @@ I’m interested in the foundations of diffusion and flow-based generative model
 - Links: [code](https://github.com/eddykang06/research-interns)
 - Description: A tmux-based, multi-agent pipeline for running research directions on Slurm clusters.
 - Image: images/research-interns.webp
+- Hover: images/research-interns.mp4
 
 ## mini-gLM: A Minimal Genomic Language Model
 - Links: [code](https://github.com/eddykang06/mini-gLM)
