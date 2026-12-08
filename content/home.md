@@ -19,7 +19,7 @@ I’m interested in the foundations of diffusion and flow-based generative model
 - Venue: Final Project for CS 2420: Computing at Scale, 2026
 - Links: [code](https://github.com/ericjkge/robot-distillation)
 - TLDR: On-policy distillation for a recently developed [robot-use LLM](https://mit-han-lab.github.io/pear-blog/) from 27B to 9B to reduce reasoning latency.
-- Abstract: On-policy distillation for a recently developed [robot-use LLM](https://mit-han-lab.github.io/pear-blog/) from 27B to 9B to reduce reasoning latency.
+- Abstract: Coming soon!
 - Image: images/robot-distillation.webp
 - Hover: images/robot-distillation.mp4
 
@@ -28,7 +28,7 @@ I’m interested in the foundations of diffusion and flow-based generative model
 - Venue: Final Project for CS 2243: Algorithms for Data Science, 2026
 - Links: [code](https://github.com/eddykang06/noise-robust-flowmaps)
 - TLDR: A novel framework for few-step generation from corrupted training data.
-- Abstract: A novel framework for few-step generation from corrupted training data.
+- Abstract: Coming soon!
 - Image: images/nrfm.webp
 - Hover: images/nrfm.mp4
 
