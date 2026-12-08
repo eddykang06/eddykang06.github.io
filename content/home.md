@@ -19,6 +19,8 @@ I’m interested in the foundations of diffusion and flow-based generative model
 - Venue: Final Project for CS 2420: Computing at Scale, 2026
 - Links: [code](https://github.com/ericjkge/robot-distillation)
 - Abstract: On-policy distillation for a recently developed [robot-use LLM](https://mit-han-lab.github.io/pear-blog/) from 27B to 9B to reduce reasoning latency.
+- Image: images/robot-distillation.webp
+- Hover: images/robot-distillation.mp4
 
 ## Noise-Robust Flow Maps
 - Authors: Eddy Kang*, Joanna Kondyllis*, Ruben Valenzuela*, Puyuan Ye*

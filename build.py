@@ -101,6 +101,16 @@ def author(name):
     return (f"<strong>{name}</strong>" if name == OWNER else name) + star
 
 
+def hover(src):
+    """The thumbnail's hover layer (`Hover:`): a muted looping video (played on hover by the page script) or an image."""
+    src = html.escape(src)
+    if src.endswith((".mp4", ".webm")):
+        inner = f'<video src="{src}" muted loop playsinline preload="metadata"></video>'
+    else:
+        inner = f'<img src="{src}" alt="" width="160" height="160">'
+    return f'            <div class="two">{inner}</div>\n'
+
+
 def cards(text):
     """Render each `## Title` entry (with Authors/Venue/Links/... bullets) as a paper card."""
     out = ""
@@ -116,7 +126,8 @@ def cards(text):
             '        <div class="paper-media">\n'
             '          <div class="one">\n'
             f'            <img src="{html.escape(image)}" alt="{html.escape(title)}" width="160" height="160">\n'
-            "          </div>\n"
+            + (hover(f["hover"]) if f.get("hover") else "")
+            + "          </div>\n"
             "        </div>\n"
             '        <div class="paper-info">\n'
             f'          <span class="papertitle">{inline(title)}</span>\n'
