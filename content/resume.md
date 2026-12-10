@@ -14,19 +14,15 @@ How this page works (this note is never shown on the site):
 
 ## Harvard Medical School - AI for Science and Medicine Lab | Sep 2026 – present
 Undergraduate Researcher
-- Hierarchical diffusion models for large-scale biological data.
 
 ## Boston Children's Hospital - van Opijnen Lab | Jan 2026 – Aug 2026
 Undergraduate Researcher
-- Machine learning for antibiotic response prediction.
 
 ## Broad Institute - Bhattacharyya Lab | Sep 2025 – Dec 2025
 Undergraduate Researcher
-- Antifungal resistance testing on pathogenic fungi.
 
 ## Oklahoma Medical Research Foundation - Miller Lab | Jun 2025 – Aug 2025
 Bioinformatics Intern
-- DNA methylation analysis for brain aging.
 
 # Education
 
