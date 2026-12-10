@@ -56,4 +56,5 @@ B.A. in Applied Mathematics (Biology track), Minor in Computer Science
 
 # Honors
 
-## PRISE Summer Research Fellowship, Harvard | 2026
+## PRISE Summer Research Fellowship (Harvard) | 2026
+##
