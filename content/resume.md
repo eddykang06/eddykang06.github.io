@@ -38,9 +38,12 @@ B.A. in Applied Mathematics, Minor in Computer Science.
 <!-- **Coursework:**
 - list courses here, one per line, then delete the comment marks around these lines -->
 
-**Coursework:**
+**Graduate Coursework:**
 - CS 2243: Algorithms for Data Science
 - CS 2420: Computing at Scale
+
+**Undergraduate Coursework:** 
+- 
 # Honors
 
 ## PRISE Summer Research Fellowship, Harvard | 2026
