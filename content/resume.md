@@ -18,7 +18,7 @@ Undergraduate Researcher, Zitnik Lab
 ## Boston Children's Hospital | Jan 2026 – Aug 2026
 Undergraduate Researcher, van Opijnen Lab
 
-## Broad Institute | Sep 2025 – Dec 2025
+## Broad Institute of MIT and Harvard | Sep 2025 – Dec 2025
 Undergraduate Researcher, Bhattacharyya Lab
 
 ## Oklahoma Medical Research Foundation | Jun 2025 – Aug 2025
