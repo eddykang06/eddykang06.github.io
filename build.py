@@ -314,6 +314,7 @@ def build_blog():
         page = render(
             "post.html",
             title=html.escape(p["title"]),
+            slug=p["slug"],
             date=f"{d:%B} {d.day}, {d.year}",
             body=render_post(p["body"]),
         )
