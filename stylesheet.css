@@ -73,7 +73,7 @@
   --accent-hover: #f09228;
   --highlight-bg: #ffffd0;
   --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --text-scale: 1;  /* one knob for every text size on the site: 1 = the template's sizes */
+  --text-scale: 1.1;  /* one knob for every text size on the site: 1 = the template's sizes (14px body) */
   --font-mono: 'Source Code Pro', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
