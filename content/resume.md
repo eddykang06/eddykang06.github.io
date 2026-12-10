@@ -12,17 +12,17 @@ How this page works (this note is never shown on the site):
 
 # Experience
 
-## Harvard Medical School - AI for Science and Medicine Lab | Sep 2026 – present
-Undergraduate Researcher
+## Harvard Medical School  | Sep 2026 – present
+Undergraduate Researcher, Zitnik Lab
 
-## Boston Children's Hospital - van Opijnen Lab | Jan 2026 – Aug 2026
-Undergraduate Researcher
+## Boston Children's Hospital | Jan 2026 – Aug 2026
+Undergraduate Researcher, van Opijnen Lab
 
-## Broad Institute - Bhattacharyya Lab | Sep 2025 – Dec 2025
-Undergraduate Researcher
+## Broad Institute | Sep 2025 – Dec 2025
+Undergraduate Researcher, Bhattacharyya Lab
 
-## Oklahoma Medical Research Foundation - Miller Lab | Jun 2025 – Aug 2025
-Bioinformatics Intern
+## Oklahoma Medical Research Foundation | Jun 2025 – Aug 2025
+Bioinformatics Intern, Miller Lab
 
 # Education
 
