@@ -11,30 +11,29 @@ How this page works (this note is never shown on the site):
 
 # Experience
 
-## AI for Science and Medicine Lab, Harvard Medical School | Sep 2026 – present
+## Harvard Medical School - AI for Science and Medicine Lab | Sep 2026 – present
 Undergraduate Researcher
-- Hierarchical diffusion models, in the [Zitnik Lab](https://zitniklab.hms.harvard.edu/).
+- Hierarchical diffusion models for large-scale biological data.
 
-## van Opijnen Lab, Boston Children's Hospital | Jan 2026 – Aug 2026
+## Boston Children's Hospital - van Opijnen Lab | Jan 2026 – Aug 2026
 Undergraduate Researcher
-- Machine learning for antibiotic response prediction, in the [van Opijnen Lab](https://www.vanopijnenlab.com/).
+- Machine learning for antibiotic response prediction.
 
-## Bhattacharyya Lab, Broad Institute | Sep 2025 – Dec 2025
+## Broad Institute - Bhattacharyya Lab | Sep 2025 – Dec 2025
 Undergraduate Researcher
-- Research in the [Bhattacharyya Lab](https://www.bhattacharyyalab.org/).
+- Antifungal resistance testing on pathogenic fungi.
 
-## Miller Lab, Oklahoma Medical Research Foundation | Jun 2025 – Aug 2025
+## Oklahoma Medical Research Foundation - Miller Lab | Jun 2025 – Aug 2025
 Bioinformatics Intern
-- Bioinformatics internship in the [Miller Lab](https://millerlab.omrf.org/).
-
-## LS50b: Integrated Science, Harvard | Spring 2026, Spring 2027
-Teaching Fellow
+- DNA methylation analysis for brain aging.
 
 # Education
 
+## Harvard University | 2027-2028
+M.A. in Statistics
+
 ## Harvard University | 2024 – 2028
-A.M. in Statistics and A.B. in Applied Mathematics, with a minor in Computer Science
-- Concurrent master's degree.
+B.A. in Applied Mathematics, Minor in Computer Sciencee.
 
 # Honors
 
