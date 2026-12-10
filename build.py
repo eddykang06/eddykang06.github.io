@@ -86,27 +86,8 @@ def analytics():
 """
 
 
-# Fade-in on scroll, added to every page: sections and entries ease in as they come into view.
-# Content stays visible if scripts are off or the browser asks for reduced motion (see stylesheet.css).
-FADE_IN = """    <script>
-      (function() {
-        if (!('IntersectionObserver' in window)) return;
-        var items = document.querySelectorAll('.bio, .news, .section-header, .paper, .teaching, .site-footer');
-        document.documentElement.classList.add('fade-on');
-        var seen = new IntersectionObserver(function(entries) {
-          entries.forEach(function(e) {
-            if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); }
-          });
-        }, {rootMargin: '0px 0px -6% 0px'});
-        items.forEach(function(el) { el.classList.add('fade'); seen.observe(el); });
-      })();
-    </script>
-"""
-
-
 def render(template, **values):
     page = read(TEMPLATES / template).replace("{{analytics}}", analytics())
-    page = page.replace("  </body>", FADE_IN + "  </body>", 1)
     for key, value in values.items():
         page = page.replace("{{" + key + "}}", value)
     return page
