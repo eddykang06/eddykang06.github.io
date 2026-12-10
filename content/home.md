@@ -23,7 +23,7 @@ I’m interested in the foundations of diffusion and flow-based generative model
 - Hover: images/robot-distillation.mp4
 
 ## Noise-Robust Flow Maps
-- Authors: Eddy Kang*, Joanna Kondyllis*, Ruben Valenzuela*, Puyuan Ye*
+- Authors: Eddy Kang*, Joanna Kondylis*, Ruben Valenzuela*, Puyuan Ye*
 - Venue: Final Project for CS 2243: Algorithms for Data Science, 2026
 - Links: [project page](https://eddykang06.github.io/noise-robust-flowmaps/), [code](https://github.com/eddykang06/noise-robust-flowmaps)
 - TLDR: A novel framework for few-step generation from corrupted training data.
