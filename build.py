@@ -1,6 +1,7 @@
 """Build the website from Markdown.
 
     content/home.md       -> index.html
+    content/resume.md     -> resume.html
     content/blog/*.md     -> blog/<name>.html and the list on blog/index.html
 
 Output goes to _site/. Run `python build.py` (needs `pip install markdown`).
@@ -92,6 +93,15 @@ def render(template, **values):
     return page
 
 
+def link_row(links, indent="            "):
+    """The " / "-separated row of links under the name."""
+    return "".join(f"{indent}{link}{' &nbsp;/&nbsp;' if i < len(links) - 1 else ''}\n" for i, link in enumerate(links))
+
+
+def strip_comments(text):
+    return re.sub(r"<!--.*?-->", "", text, flags=re.S)  # comments are notes, never shown
+
+
 # ---------- homepage ----------
 
 def author(name):
@@ -154,7 +164,7 @@ def cards(text):
 
 
 def build_home():
-    text = re.sub(r"<!--.*?-->", "", read(CONTENT / "home.md"), flags=re.S)  # comments are notes, never shown
+    text = strip_comments(read(CONTENT / "home.md"))
     home = sections(text, "# ")
     for name in ["Bio", "Links", "Research", "Recent News", "Projects"]:
         if name not in home:
@@ -165,11 +175,7 @@ def build_home():
         lines = inline(para).split("\n")
         bio += "          <p>\n" + "".join(f"            {l.strip()}\n" for l in lines) + "          </p>\n"
 
-    links = [inline(item) for item in bullets(home["Links"])]
-    links = "".join(
-        f"            {link}{' &nbsp;/&nbsp;' if i < len(links) - 1 else ''}\n"
-        for i, link in enumerate(links)
-    )
+    links = link_row([inline(item) for item in bullets(home["Links"])])
 
     blurb, _, rest = home["Research"].partition("\n## ")
     research = f"          {inline(blurb)}\n"
@@ -214,6 +220,47 @@ def build_home():
         bio=bio, links=links, research=research, research_note=research_note, papers=papers, news=news, projects=projects, teaching=teaching,
     )
     (OUT / "index.html").write_text(page, encoding="utf-8")
+
+
+# ---------- resume ----------
+
+def build_resume():
+    """content/resume.md -> resume.html: `# Section`, then `## Title | Dates` entries (see the note in that file)."""
+    path = CONTENT / "resume.md"
+    if not path.exists():
+        return
+    text = strip_comments(read(path))
+    intro, _, rest = ("\n" + text).partition("\n# ")
+    intro_html = (f'      <section class="section-header resume-intro">\n'
+                  f'        {markdown.markdown(intro.strip())}\n      </section>\n\n') if intro.strip() else ""
+
+    out = ""
+    for name, body in sections("# " + rest, "# ").items() if rest else []:
+        preamble, _, entries = ("\n" + body).partition("\n## ")
+        out += f'      <section class="section-header resume-section">\n        <h2>{inline(name)}</h2>\n'
+        if preamble.strip():
+            out += f'        <div class="resume-text">{markdown.markdown(preamble.strip())}</div>\n'
+        for title, entry in (sections("## " + entries, "## ").items() if entries else []):
+            what, _, when = title.partition("|")
+            out += ('        <div class="resume-entry">\n'
+                    '          <div class="resume-head">'
+                    f'<span class="resume-title">{inline(what)}</span>'
+                    + (f'<span class="resume-when">{inline(when)}</span>' if when.strip() else "")
+                    + "</div>\n")
+            if entry.strip():
+                # a list may follow the role line directly, without the blank line Markdown otherwise wants
+                body_md = re.sub(r"^([^-\n].*)\n(?=- )", r"\1\n\n", entry.strip(), flags=re.M)
+                out += f'          <div class="resume-body">{markdown.markdown(body_md)}</div>\n'
+            out += "        </div>\n"
+        out += "      </section>\n\n"
+
+    # the same links as the homepage, with "home" first and without the link to this page
+    home_links = bullets(strip_comments(read(CONTENT / "home.md")).partition("\n# Links")[2].split("\n# ")[0])
+    links = ['<a href="./">home</a>'] + [inline(l) for l in home_links if "resume.html" not in l]
+    today = datetime.date.today()
+    page = render("resume.html", links=link_row(links, "        "), intro=intro_html, sections=out,
+                  updated=f"{today:%B} {today.day}, {today.year}")
+    (OUT / "resume.html").write_text(page, encoding="utf-8")
 
 
 # ---------- blog ----------
@@ -290,5 +337,6 @@ if __name__ == "__main__":
     shutil.copy(ROOT / "stylesheet.css", OUT)
     shutil.copytree(ROOT / "images", OUT / "images")
     build_home()
+    build_resume()
     build_blog()
     print(f"Built site in {OUT}")

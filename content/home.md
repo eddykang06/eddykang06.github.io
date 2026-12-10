@@ -6,10 +6,11 @@ I previously worked on machine learning for antibiotic response prediction in th
 Please reach out! I'm always open to discussion regarding my research interests!
 
 # Links
-- [Email](mailto:eddykang06@gmail.com)
-- [LinkedIn](https://www.linkedin.com/in/eddy-kang/)
-- [GitHub](https://github.com/eddykang06)
-- [Blog](blog/)
+- [email](mailto:eddykang06@gmail.com)
+- [linkedin](https://www.linkedin.com/in/eddy-kang/)
+- [github](https://github.com/eddykang06)
+- [resume](resume.html)
+- [blog](blog/)
 
 # Research
 I’m interested in the foundations of diffusion and flow-based generative models and their applications to science, language, and robotics.
