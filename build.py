@@ -86,8 +86,27 @@ def analytics():
 """
 
 
+# Fade-in on scroll, added to every page: sections and entries ease in as they come into view.
+# Content stays visible if scripts are off or the browser asks for reduced motion (see stylesheet.css).
+FADE_IN = """    <script>
+      (function() {
+        if (!('IntersectionObserver' in window)) return;
+        var items = document.querySelectorAll('.bio, .news, .section-header, .paper, .teaching, .site-footer');
+        document.documentElement.classList.add('fade-on');
+        var seen = new IntersectionObserver(function(entries) {
+          entries.forEach(function(e) {
+            if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); }
+          });
+        }, {rootMargin: '0px 0px -6% 0px'});
+        items.forEach(function(el) { el.classList.add('fade'); seen.observe(el); });
+      })();
+    </script>
+"""
+
+
 def render(template, **values):
     page = read(TEMPLATES / template).replace("{{analytics}}", analytics())
+    page = page.replace("  </body>", FADE_IN + "  </body>", 1)
     for key, value in values.items():
         page = page.replace("{{" + key + "}}", value)
     return page
@@ -166,9 +185,13 @@ def cards(text):
 def build_home():
     text = strip_comments(read(CONTENT / "home.md"))
     home = sections(text, "# ")
-    for name in ["Bio", "Links", "Research", "Recent News", "Projects"]:
+    for name in ["Bio", "Links", "Research", "Projects"]:
         if name not in home:
             fail(f'content/home.md is missing the "# {name}" heading')
+    # the news list may be headed "# Updates" or "# Recent News"; the page shows whichever is used
+    news_title = next((n for n in ("Updates", "Recent News") if n in home), None)
+    if not news_title:
+        fail('content/home.md is missing the "# Updates" heading')
 
     bio = ""
     for para in home["Bio"].split("\n\n"):
@@ -185,7 +208,7 @@ def build_home():
     papers = cards("## " + rest) if rest else ""
 
     news = ""
-    for item in bullets(home["Recent News"]):
+    for item in bullets(home[news_title]):
         date, _, text = item.partition(":")
         news += (
             '          <div class="news-item">\n'
@@ -217,7 +240,7 @@ def build_home():
     page = render(
         "home.html",
         updated=f"{today:%B} {today.day}, {today.year}",
-        bio=bio, links=links, research=research, research_note=research_note, papers=papers, news=news, projects=projects, teaching=teaching,
+        news_title=news_title, bio=bio, links=links, research=research, research_note=research_note, papers=papers, news=news, projects=projects, teaching=teaching,
     )
     (OUT / "index.html").write_text(page, encoding="utf-8")
 
