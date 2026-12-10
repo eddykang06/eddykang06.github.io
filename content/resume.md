@@ -52,10 +52,10 @@ B.A. in Applied Mathematics (Biology track), Minor in Computer Science
 
 # Honors
 
-## Harvard PRISE Fellow | 2026
+## Harvard Program for Research in Science and Engineering (PRISE) Fellow | 2026
 
 ## Jihoon Rim Scholarship | 2026
 
-## Harvard College Research Program Fellow | 2025 – 2026
+## Harvard College Research Program (HCRP) Fellow | 2025 – 2026
 
 ## John Harvard Scholarship | 2025
