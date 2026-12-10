@@ -257,11 +257,8 @@ def build_resume():
             out += "        </div>\n"
         out += "      </section>\n\n"
 
-    # the same links as the homepage, with "home" first and without the link to this page
-    home_links = bullets(strip_comments(read(CONTENT / "home.md")).partition("\n# Links")[2].split("\n# ")[0])
-    links = ['<a href="./">home</a>'] + [inline(l) for l in home_links if "resume.html" not in l]
     today = datetime.date.today()
-    page = render("resume.html", links=link_row(links, "        "), intro=intro_html, sections=out,
+    page = render("resume.html", intro=intro_html, sections=out,
                   updated=f"{today:%B} {today.day}, {today.year}")
     (OUT / "resume.html").write_text(page, encoding="utf-8")
 
