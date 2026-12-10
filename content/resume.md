@@ -30,7 +30,7 @@ Bioinformatics Intern
 
 # Education
 
-## Harvard University | 2027-2028
+## Harvard University | 2027 – 2028
 M.A. in Statistics
 
 ## Harvard University | 2024 – 2028
@@ -52,6 +52,7 @@ B.A. in Applied Mathematics (Biology track), Minor in Computer Science.
 - Biological Sequence Analysis (MCB 112)
 - Principles of Organic Chemistry (Chem 17)
 - Organic Chemistry of Life (Chem 27)
+- Integrated Science (LS 50)
 
 # Honors
 
