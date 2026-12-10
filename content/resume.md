@@ -34,7 +34,7 @@ Bioinformatics Intern
 M.A. in Statistics
 
 ## Harvard University | 2024 – 2028
-B.A. in Applied Mathematics (Biology track), Minor in Computer Science.
+B.A. in Applied Mathematics (Biology track), Minor in Computer Science
 
 *Graduate coursework:*
 - Machine Learning (MIT 6.790)
