@@ -248,8 +248,11 @@ def build_resume():
                     + (f'<span class="resume-when">{inline(when)}</span>' if when.strip() else "")
                     + "</div>\n")
             if entry.strip():
-                # a list may follow the role line directly, without the blank line Markdown otherwise wants
-                body_md = re.sub(r"^([^-\n].*)\n(?=- )", r"\1\n\n", entry.strip(), flags=re.M)
+                # the first line (role or degree) is its own paragraph, shown in italics; what follows it
+                # (e.g. a `**Coursework:** ...` line, or bullets) needs no blank line in between
+                first, _, more = entry.strip().partition("\n")
+                body_md = first + ("\n\n" + more.strip("\n") if more.strip() else "")
+                body_md = re.sub(r"^([^-\n].*)\n(?=- )", r"\1\n\n", body_md, flags=re.M)
                 out += f'          <div class="resume-body">{markdown.markdown(body_md)}</div>\n'
             out += "        </div>\n"
         out += "      </section>\n\n"

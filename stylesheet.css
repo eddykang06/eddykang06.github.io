@@ -601,6 +601,10 @@ h2 {
   font-style: italic;
 }
 
+.resume-body > p + p {
+  margin-top: 4px;
+}
+
 .resume-body ul,
 .resume-text ul {
   margin: 4px 0 0;
