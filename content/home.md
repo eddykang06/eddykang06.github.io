@@ -31,7 +31,7 @@ I’m interested in the foundations of diffusion and flow-based generative model
 - Image: images/nrfm.webp
 - Hover: images/nrfm.mp4
 
-# Recent News
+# Updates
 - Sep 2026: Joined the [AI for Science and Medicine Lab](https://zitniklab.hms.harvard.edu/) at Harvard Medical School.
 - Jun 2026: Started [PRISE](https://uraf.harvard.edu/prise) summer research fellowship at Harvard.
 - Jan 2026: Joined the [van Opijnen Lab](https://www.vanopijnenlab.com/) at Boston Children's Hospital.
