@@ -34,16 +34,26 @@ Bioinformatics Intern
 M.A. in Statistics
 
 ## Harvard University | 2024 – 2028
-B.A. in Applied Mathematics, Minor in Computer Science.
+B.A. in Applied Mathematics (Biology track), Minor in Computer Science.
 <!-- **Coursework:**
 - list courses here, one per line, then delete the comment marks around these lines -->
 
 **Graduate Coursework:**
-- CS 2243: Algorithms for Data Science
-- CS 2420: Computing at Scale
+- Machine Learning (MIT 6.790)
+- Deep Learning (CS 2850)
+- Probability I (Stat 210)
+- Probability II (Stat 212)
+- Sequential Decision Making (Stat 234)
+- Algorithms for Data Science (CS 2243)
+- Computing at Scale (CS 2420)
 
 **Undergraduate Coursework:** 
-- 
+- Introductory Real Analysis (Math 112)
+- AI in Molecular Biology (MCB 128)
+- Introduction to Algorithms and their Limitations (CS 1200)
+- Biological Sequence Analysis (MCB 112)
+- Principles of Organic Chemistry (Chem 17)
+- Organic Chemistry of Life (Chem 27)
 # Honors
 
 ## PRISE Summer Research Fellowship, Harvard | 2026
