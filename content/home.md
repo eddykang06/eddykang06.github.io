@@ -9,7 +9,9 @@ Please reach out! I'm always open to discussion regarding my research interests!
 - [github](https://github.com/eddykang06)
 
 # Research
+<!-- Hidden for now: delete these comment marks to show this statement on the research page again.
 I’m interested in the foundations of diffusion and flow-based generative models and their applications to science, language, and robotics.
+-->
 
 ## On-Policy Distillation for Robot-Use Agents
 - Authors: Eddy Kang*, Eric Ge*, Sophie Zeng*, Jennie Pan*

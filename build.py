@@ -228,13 +228,14 @@ def build_page(file, title, description, current, content):
 
 
 def build_research(home):
-    blurb, _, rest = home["Research"].partition("\n## ")
+    blurb, _, rest = ("\n" + home["Research"]).partition("\n## ")
     # "* Equal contribution" note under the blurb, shown when any paper marks an author with `*`
     starred = any(line.startswith("- Authors:") and "*" in line for line in rest.split("\n"))
     note = '        <p class="equal-note">* Equal contribution</p>\n' if starred else ""
     content = (
         '      <section class="section-header">\n        <h2>Research</h2>\n'
-        f"        <p>\n          {inline(blurb)}\n        </p>\n{note}      </section>\n\n"
+        + (f"        <p>\n          {inline(blurb.strip())}\n        </p>\n" if blurb.strip() else "")
+        + f"{note}      </section>\n\n"
         f'      <section class="papers">\n{cards("## " + rest) if rest else ""}      </section>\n\n'
     )
 
