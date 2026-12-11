@@ -1,9 +1,9 @@
 # Bio
-I'm a third-year student at Harvard studying Applied Mathematics, Statistics, and Computer Science. I'm interested in the foundations of diffusion and flow-based generative models and their applications across biology, language, and robotics.
+I'm a third-year student at Harvard studying Applied Mathematics, Statistics, and Computer Science. I'm interested in the foundations of *diffusion and flow-based generative models* and their applications across biology, language, and robotics.
 
-I’m currently working on hierarchical diffusion models in the [AI for Science and Medicine Lab](https://zitniklab.hms.harvard.edu/) at Harvard Medical School. I previously worked on machine learning for drug response prediction in the [van Opijnen Lab](https://www.vanopijnenlab.com/) at Boston Children's Hospital.
+I’m currently working on hierarchical diffusion models in the [AI for Science and Medicine Lab](https://zitniklab.hms.harvard.edu/) at Harvard Medical School. I previously worked on ML for drug response prediction at Boston Children's Hospital. 
 
-Please reach out! I'm always open to discussion regarding my research interests!
+Please reach out! I'm always open to discussion regarding my research interests.
 
 # Links
 - [email](mailto:eddykang06@gmail.com)
