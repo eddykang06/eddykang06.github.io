@@ -4,8 +4,26 @@
     {
       "name": "site",
       "runtimeExecutable": "python",
-      "runtimeArgs": ["-m", "http.server", "8000", "--directory", "_site"],
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8000",
+        "--directory",
+        "_site"
+      ],
       "port": 8000
+    },
+    {
+      "name": "layout",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8011",
+        "--directory",
+        "C:/Users/eddyk/AppData/Local/Temp/claude/s/371568337422/scratchpad/layout2"
+      ],
+      "port": 8011
     }
   ]
 }
