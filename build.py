@@ -1,6 +1,6 @@
 """Build the website from Markdown.
 
-    content/home.md       -> index.html
+    content/home.md       -> index.html (bio, links, updates), research.html, projects.html
     content/resume.md     -> resume.html
     content/blog/*.md     -> blog/<name>.html and the list on blog/index.html
 
@@ -94,8 +94,22 @@ def render(template, **values):
 
 
 def link_row(links, indent="            "):
-    """The " / "-separated row of links under the name."""
+    """The " / "-separated row of links under the bio."""
     return "".join(f"{indent}{link}{' &nbsp;/&nbsp;' if i < len(links) - 1 else ''}\n" for i, link in enumerate(links))
+
+
+NAV = [("research", "research.html"), ("projects", "projects.html"), ("resume", "resume.html"), ("blog", "blog/")]
+
+
+def topbar(current="", root=""):
+    """The bar at the top of every page: the name (links home) on the left, the page tabs on the right.
+    `root` is the path back to the site root ("../" from the blog)."""
+    tabs = "".join(
+        f'          <a href="{root}{href}"' + (' aria-current="page"' if name == current else "") + f">{name}</a>\n"
+        for name, href in NAV
+    )
+    return (f'      <header class="topbar">\n        <a class="topbar-name" href="{root or "./"}">Eddy Kang</a>\n'
+            f'        <nav class="topbar-nav">\n{tabs}        </nav>\n      </header>\n')
 
 
 def strip_comments(text):
@@ -181,13 +195,6 @@ def build_home():
 
     links = link_row([inline(item) for item in bullets(home["Links"])])
 
-    blurb, _, rest = home["Research"].partition("\n## ")
-    research = f"          {inline(blurb)}\n"
-    # "* Equal contribution" note under the Research blurb, shown when any paper marks an author with `*`
-    starred = any(line.startswith("- Authors:") and "*" in line for line in rest.split("\n"))
-    research_note = '        <p class="equal-note">* Equal contribution</p>\n' if starred else ""
-    papers = cards("## " + rest) if rest else ""
-
     news = ""
     for item in bullets(home[news_title]):
         date, _, text = item.partition(":")
@@ -198,7 +205,36 @@ def build_home():
             "          </div>\n"
         )
 
-    projects = cards(home["Projects"])
+    today = datetime.date.today()
+    page = render(
+        "home.html", nav=topbar(),
+        updated=f"{today:%B} {today.day}, {today.year}",
+        news_title=news_title, bio=bio, links=links, news=news,
+    )
+    (OUT / "index.html").write_text(page, encoding="utf-8")
+
+    build_research(home)
+    build_projects(home)
+
+
+def build_page(file, title, description, current, content):
+    """research.html / projects.html: the top bar, then `content`."""
+    today = datetime.date.today()
+    page = render("page.html", nav=topbar(current), title=title, description=description, file=file,
+                  content=content, updated=f"{today:%B} {today.day}, {today.year}")
+    (OUT / file).write_text(page, encoding="utf-8")
+
+
+def build_research(home):
+    blurb, _, rest = home["Research"].partition("\n## ")
+    # "* Equal contribution" note under the blurb, shown when any paper marks an author with `*`
+    starred = any(line.startswith("- Authors:") and "*" in line for line in rest.split("\n"))
+    note = '        <p class="equal-note">* Equal contribution</p>\n' if starred else ""
+    content = (
+        '      <section class="section-header">\n        <h2>Research</h2>\n'
+        f"        <p>\n          {inline(blurb)}\n        </p>\n{note}      </section>\n\n"
+        f'      <section class="papers">\n{cards("## " + rest) if rest else ""}      </section>\n\n'
+    )
 
     # optional: plain `- ...` lines under `# Teaching`, shown as a simple list (links allowed)
     teaching = ""
@@ -208,22 +244,18 @@ def build_home():
             item = f"**{term.strip()}** - {course.strip()}"
         teaching += f"          <li>{inline(item)}</li>\n"
     if teaching:
-        teaching = (
-            '      <section class="teaching">\n'
-            "        <h2>Teaching</h2>\n"
-            "        <ul>\n"
-            f"{teaching}"
-            "        </ul>\n"
-            "      </section>\n\n"
-        )
+        content += ('      <section class="teaching">\n        <h2>Teaching</h2>\n'
+                    f"        <ul>\n{teaching}        </ul>\n      </section>\n\n")
+    build_page("research.html", "Research", "Research by Eddy Kang.", "research", content)
 
-    today = datetime.date.today()
-    page = render(
-        "home.html",
-        updated=f"{today:%B} {today.day}, {today.year}",
-        news_title=news_title, bio=bio, links=links, research=research, research_note=research_note, papers=papers, news=news, projects=projects, teaching=teaching,
+
+def build_projects(home):
+    content = (
+        '      <section class="section-header">\n        <h2>Projects</h2>\n      </section>\n\n'
+        f'      <section class="papers">\n{cards(home["Projects"])}      </section>\n\n'
     )
-    (OUT / "index.html").write_text(page, encoding="utf-8")
+    build_page("projects.html", "Projects", "Projects by Eddy Kang.", "projects", content)
+
 
 
 # ---------- resume ----------
@@ -262,7 +294,7 @@ def build_resume():
         out += "      </section>\n\n"
 
     today = datetime.date.today()
-    page = render("resume.html", intro=intro_html, sections=out,
+    page = render("resume.html", nav=topbar("resume"), intro=intro_html, sections=out,
                   updated=f"{today:%B} {today.day}, {today.year}")
     (OUT / "resume.html").write_text(page, encoding="utf-8")
 
@@ -312,7 +344,7 @@ def build_blog():
     for p in posts:
         d = p["date"]
         page = render(
-            "post.html",
+            "post.html", nav=topbar("blog", "../"),
             title=html.escape(p["title"]),
             slug=p["slug"],
             date=f"{d:%B} {d.day}, {d.year}",
@@ -327,7 +359,7 @@ def build_blog():
         )
     else:
         listing = "        <p>No posts yet.</p>\n"
-    (out / "index.html").write_text(render("blog.html", posts=listing), encoding="utf-8")
+    (out / "index.html").write_text(render("blog.html", nav=topbar("blog", "../"), posts=listing), encoding="utf-8")
 
     # images and other files saved next to posts
     for f in (CONTENT / "blog").iterdir():

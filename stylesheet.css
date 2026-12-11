@@ -158,17 +158,48 @@ h2 {
   border-radius: 50%;
 }
 
-.name {
-  padding-top: 20px;
-  margin: 0;
-  font-weight: 400;
-  font-size: calc(32px * var(--text-scale));
-  text-align: center;
-}
-
 .bio-links {
   text-align: center;
   color: var(--text-muted);
+}
+
+/* Top bar on every page: name on the left (links home), page tabs on the right (after ekzhang.com). */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  padding: 40px 16px 20px;
+}
+
+.topbar a {
+  background-image: none;
+}
+
+.topbar-name {
+  font-size: calc(22px * var(--text-scale));
+  font-weight: 700;
+  color: var(--text);
+}
+
+.topbar-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.topbar-nav a {
+  font-size: calc(15px * var(--text-scale));
+  color: #737373;
+}
+
+.topbar-name:hover,
+.topbar-name:focus,
+.topbar-nav a:hover,
+.topbar-nav a:focus,
+.topbar-nav a[aria-current] {
+  color: var(--text);
 }
 
 .section-header {
@@ -356,56 +387,27 @@ h2 {
   margin-top: 18px;
 }
 
-/* Recent News (scrollable box) */
+/* Updates on the homepage: a plain list with muted dates */
 .news {
-  padding: 2.5%;
+  padding: 16px;
 }
 
-.news-scroll {
+.news-list {
   margin-top: 10px;
-  max-height: 260px;
-  overflow-y: auto;
-  border-left: 3px solid var(--accent);
-  padding-left: 16px;
-}
-
-.news-scroll::-webkit-scrollbar {
-  width: 4px;
-}
-
-.news-scroll::-webkit-scrollbar-thumb {
-  background: #ccc;
-  border-radius: 4px;
-}
-
-.news-scroll::-webkit-scrollbar-track {
-  background: transparent;
 }
 
 .news-item {
   display: flex;
-  gap: 12px;
-  padding: 6px 0;
+  gap: 18px;
+  padding: 3px 0;
   align-items: baseline;
 }
 
-.news-item + .news-item {
-  border-top: 1px solid #f0f0f0;
-}
-
 .news-date {
-  font-weight: 700;
-  color: var(--accent);
+  color: var(--text-muted);
   white-space: nowrap;
-  font-size: calc(13px * var(--text-scale));
   min-width: 72px;
   flex-shrink: 0;
-}
-
-.news-text {
-  font-size: calc(13px * var(--text-scale));
-  color: #333;
-  line-height: 1.5;
 }
 
 /* Teaching (plain list) */
@@ -418,11 +420,6 @@ h2 {
   padding-left: 20px;
   font-size: calc(14px * var(--text-scale));
   line-height: 1.6;
-}
-
-.news-text a,
-.news-text strong {
-  font-size: calc(14px * var(--text-scale));
 }
 
 @media (max-width: 640px) {
@@ -450,9 +447,8 @@ h2 {
     margin: 0 auto;
   }
 
-  .name {
-    padding-top: 8px;
-    font-size: calc(28px * var(--text-scale));
+  .topbar {
+    padding: 24px 16px 8px;
   }
 
   .paper,
