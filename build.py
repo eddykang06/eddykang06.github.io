@@ -207,10 +207,8 @@ def build_home():
         news = (f'      <section class="news">\n        <h2>{news_title}</h2>\n'
                 f'        <div class="news-list">\n{news}        </div>\n      </section>\n\n')
 
-    today = datetime.date.today()
     page = render(
         "home.html", nav=topbar(),
-        updated=f"{today:%m.%d.%y}",
         bio=bio, links=links, news=news,
     )
     (OUT / "index.html").write_text(page, encoding="utf-8")
@@ -221,9 +219,8 @@ def build_home():
 
 def build_page(file, title, description, current, content):
     """research.html / projects.html: the top bar, then `content`."""
-    today = datetime.date.today()
     page = render("page.html", nav=topbar(current), title=title, description=description, file=file,
-                  content=content, updated=f"{today:%m.%d.%y}")
+                  content=content)
     (OUT / file).write_text(page, encoding="utf-8")
 
 
@@ -296,9 +293,7 @@ def build_resume():
             out += "        </div>\n"
         out += "      </section>\n\n"
 
-    today = datetime.date.today()
-    page = render("resume.html", nav=topbar("resume"), intro=intro_html, sections=out,
-                  updated=f"{today:%m.%d.%y}")
+    page = render("resume.html", nav=topbar("resume"), intro=intro_html, sections=out)
     (OUT / "resume.html").write_text(page, encoding="utf-8")
 
 
