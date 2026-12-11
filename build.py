@@ -210,7 +210,7 @@ def build_home():
     today = datetime.date.today()
     page = render(
         "home.html", nav=topbar(),
-        updated=f"{today:%B} {today.day}, {today.year}",
+        updated=f"{today:%m.%d.%y}",
         bio=bio, links=links, news=news,
     )
     (OUT / "index.html").write_text(page, encoding="utf-8")
@@ -223,7 +223,7 @@ def build_page(file, title, description, current, content):
     """research.html / projects.html: the top bar, then `content`."""
     today = datetime.date.today()
     page = render("page.html", nav=topbar(current), title=title, description=description, file=file,
-                  content=content, updated=f"{today:%B} {today.day}, {today.year}")
+                  content=content, updated=f"{today:%m.%d.%y}")
     (OUT / file).write_text(page, encoding="utf-8")
 
 
@@ -298,7 +298,7 @@ def build_resume():
 
     today = datetime.date.today()
     page = render("resume.html", nav=topbar("resume"), intro=intro_html, sections=out,
-                  updated=f"{today:%B} {today.day}, {today.year}")
+                  updated=f"{today:%m.%d.%y}")
     (OUT / "resume.html").write_text(page, encoding="utf-8")
 
 
