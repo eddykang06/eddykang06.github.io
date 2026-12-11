@@ -29,12 +29,14 @@ I’m interested in the foundations of diffusion and flow-based generative model
 - Image: images/nrfm.webp
 - Hover: images/nrfm.mp4
 
+<!-- Hidden for now: delete these comment marks to show Updates on the homepage again.
 # Updates
 - Sep 2026: Joined the [AI for Science and Medicine Lab](https://zitniklab.hms.harvard.edu/) at Harvard Medical School.
 - Jun 2026: Started [PRISE](https://uraf.harvard.edu/prise) summer research fellowship at Harvard.
 - Jan 2026: Joined the [van Opijnen Lab](https://www.vanopijnenlab.com/) at Boston Children's Hospital.
 - Sep 2025: Joined the [Bhattacharyya Lab](https://www.bhattacharyyalab.org/) at the Broad Institute.
 - Jun 2025: Started a research internship with the [Miller Lab](https://millerlab.omrf.org/) at the Oklahoma Medical Research Foundation.
+-->
 
 # Projects
 
@@ -54,6 +56,8 @@ I’m interested in the foundations of diffusion and flow-based generative model
 - Image: images/staix-mat-density.webp
 - Hover: images/staix-mat-density.mp4
 
+<!-- Hidden for now: delete these comment marks to show Teaching on the research page again.
 # Teaching
 - Spring 2027 - [LS50b](https://ls50.hsites.harvard.edu/): Integrated Science
 - Spring 2026 - [LS50b](https://ls50.hsites.harvard.edu/): Integrated Science
+-->

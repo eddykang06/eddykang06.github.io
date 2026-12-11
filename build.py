@@ -183,10 +183,8 @@ def build_home():
     for name in ["Bio", "Links", "Research", "Projects"]:
         if name not in home:
             fail(f'content/home.md is missing the "# {name}" heading')
-    # the news list may be headed "# Updates" or "# Recent News"; the page shows whichever is used
+    # optional news list, headed "# Updates" or "# Recent News"; the page shows whichever is used
     news_title = next((n for n in ("Updates", "Recent News") if n in home), None)
-    if not news_title:
-        fail('content/home.md is missing the "# Updates" heading')
 
     bio = ""
     for para in home["Bio"].split("\n\n"):
@@ -196,7 +194,7 @@ def build_home():
     links = link_row([inline(item) for item in bullets(home["Links"])])
 
     news = ""
-    for item in bullets(home[news_title]):
+    for item in bullets(home[news_title]) if news_title else []:
         date, _, text = item.partition(":")
         news += (
             '          <div class="news-item">\n'
@@ -205,11 +203,15 @@ def build_home():
             "          </div>\n"
         )
 
+    if news:
+        news = (f'      <section class="news">\n        <h2>{news_title}</h2>\n'
+                f'        <div class="news-list">\n{news}        </div>\n      </section>\n\n')
+
     today = datetime.date.today()
     page = render(
         "home.html", nav=topbar(),
         updated=f"{today:%B} {today.day}, {today.year}",
-        news_title=news_title, bio=bio, links=links, news=news,
+        bio=bio, links=links, news=news,
     )
     (OUT / "index.html").write_text(page, encoding="utf-8")
 
