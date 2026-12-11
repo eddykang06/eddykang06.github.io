@@ -51,8 +51,8 @@ B.A. in Applied Mathematics (Biology track), Minor in Computer Science
 - Integrated Science (LS 50)
 
 *Teaching:*
-- Spring 2027 - LS50: Integrated Science
-- Spring 2026 - LS50: Integrated Science
+- Spring 2027: Integrated Science (LS50)
+- Spring 2026: Integrated Science (LS50)
 
 # Honors
 
