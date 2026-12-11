@@ -50,6 +50,10 @@ B.A. in Applied Mathematics (Biology track), Minor in Computer Science
 - Organic Chemistry of Life (Chem 27)
 - Integrated Science (LS 50)
 
+*Teaching:*
+- Spring 2027 - LS50: Integrated Science
+- Spring 2026 - LS50: Integrated Science
+
 # Honors
 
 ## Harvard Program for Research in Science and Engineering (PRISE) Fellow | 2026
