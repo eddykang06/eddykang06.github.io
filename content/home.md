@@ -36,7 +36,7 @@ I’m interested in the foundations of diffusion and flow-based generative model
 - Jun 2026: Started [PRISE](https://uraf.harvard.edu/prise) summer research fellowship at Harvard.
 - Jan 2026: Joined the [van Opijnen Lab](https://www.vanopijnenlab.com/) at Boston Children's Hospital.
 - Sep 2025: Joined the [Bhattacharyya Lab](https://www.bhattacharyyalab.org/) at the Broad Institute.
-- Jun 2025: Started a bioinformatics internship with the [Miller Lab](https://millerlab.omrf.org/) at the Oklahoma Medical Research Foundation.
+- Jun 2025: Started a research internship with the [Miller Lab](https://millerlab.omrf.org/) at the Oklahoma Medical Research Foundation.
 
 # Projects
 

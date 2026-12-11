@@ -22,7 +22,7 @@ Undergraduate Researcher, van Opijnen Lab
 Undergraduate Researcher, Bhattacharyya Lab
 
 ## Oklahoma Medical Research Foundation | Jun 2025 – Aug 2025
-Bioinformatics Intern, Miller Lab
+Research Intern, Miller Lab
 
 # Education
 
