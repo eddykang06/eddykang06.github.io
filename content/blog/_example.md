@@ -3,7 +3,7 @@ title: Example post
 date: 2026-11-21
 ---
 
-Files whose name starts with `_` are drafts and are not published. Copy this file, rename it (the file name becomes the URL, e.g. `flow-matching.md` → `blog/flow-matching.html`), and change the title and date.
+Files whose name starts with `_` are drafts and are not published. Copy this file, rename it (the file name becomes the URL, e.g. `flow-matching.md` → `eddykang.com/blog/flow-matching`), and change the title and date.
 
 Inline math uses single dollar signs: the loss is $\mathcal{L}(\theta) = \mathbb{E}_{t, x}\left[\lVert v_\theta(x_t, t) - u_t \rVert^2\right]$.
 

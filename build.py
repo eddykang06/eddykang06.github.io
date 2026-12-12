@@ -2,7 +2,7 @@
 
     content/home.md       -> index.html (bio, links, updates), research.html, projects.html
     content/resume.md     -> resume.html
-    content/blog/*.md     -> blog/<name>.html and the list on blog/index.html
+    content/blog/*.md     -> blog/<name>.html (linked as blog/<name>) and the list on blog/index.html
 
 Output goes to _site/. Run `python build.py` (needs `pip install markdown`).
 """
@@ -98,7 +98,8 @@ def link_row(links, indent="            "):
     return "".join(f"{indent}{link}{' &nbsp;/&nbsp;' if i < len(links) - 1 else ''}\n" for i, link in enumerate(links))
 
 
-NAV = [("research", "research.html"), ("projects", "projects.html"), ("resume", "resume.html"), ("blog", "blog/")]
+# Links leave off ".html": GitHub Pages serves research.html at /research.
+NAV = [("research", "research"), ("projects", "projects"), ("resume", "resume"), ("blog", "blog/")]
 
 
 def topbar(current="", root=""):
@@ -219,7 +220,7 @@ def build_home():
 
 def build_page(file, title, description, current, content):
     """research.html / projects.html: the top bar, then `content`."""
-    page = render("page.html", nav=topbar(current), title=title, description=description, file=file,
+    page = render("page.html", nav=topbar(current), title=title, description=description, path=file.removesuffix(".html"),
                   content=content)
     (OUT / file).write_text(page, encoding="utf-8")
 
@@ -352,7 +353,7 @@ def build_blog():
 
     if posts:
         listing = "".join(
-            f'        <p>{p["date"]:%b %Y} &nbsp;/&nbsp; <a href="{p["slug"]}.html">{html.escape(p["title"])}</a></p>\n'
+            f'        <p>{p["date"]:%b %Y} &nbsp;/&nbsp; <a href="{p["slug"]}">{html.escape(p["title"])}</a></p>\n'
             for p in posts
         )
     else:
