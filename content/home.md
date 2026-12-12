@@ -20,7 +20,7 @@ I’m interested in the foundations of diffusion and flow-based generative model
 - Venue: Final Project for CS 2420: Computing at Scale, 2026
 - Links: [project page](https://eddykang.com/robot-distillation/), [code](https://github.com/ericjkge/robot-distillation)
 - TLDR: On-policy distillation for a recently developed [robot-use LLM](https://mit-han-lab.github.io/pear-blog/) from 27B to 9B to reduce reasoning latency.
-- Abstract: Coming soon!
+- Abstract: Robot-use agents reason in text before taking each action, which can make them slow. We distill the 27B PEAR policy into a Qwen3.5-9B student through supervised fine-tuning (SFT) and on-policy distillation (OPD), in which the teacher scores every token of the student's own simulated rollouts. On 400 matched LIBERO episodes, OPD raises success from 53.50% to 58.75%. The students decode about 1.6× as fast as the teacher on H200s, but repeated reasoning makes their average episode slower. A 16,384-token cap per reasoning round raises the distilled student's success to 61.50% and cuts its mean time from 12.6 to 9.9 minutes per episode, below the teacher's 10.6.
 - Image: images/robot-distillation.webp
 - Hover: images/robot-distillation.mp4
 
