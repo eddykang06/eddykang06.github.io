@@ -357,7 +357,7 @@ def build_blog():
             for p in posts
         )
     else:
-        listing = "        <p>No posts yet.</p>\n"
+        listing = "        <p>Coming soon!</p>\n"
     (out / "index.html").write_text(render("blog.html", nav=topbar("blog", "../"), posts=listing), encoding="utf-8")
 
     # images and other files saved next to posts

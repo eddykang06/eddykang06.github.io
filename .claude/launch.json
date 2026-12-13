@@ -34,6 +34,16 @@
         "C:/Users/eddyk/projects/websites/sarahkim/_site"
       ],
       "port": 8012
+    },
+    {
+      "name": "blog-preview",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "C:/Users/eddyk/AppData/Local/Temp/claude/s/610991806183/scratchpad/serve.py",
+        "8013",
+        "C:/Users/eddyk/AppData/Local/Temp/claude/s/610991806183/scratchpad/blog-preview/_site"
+      ],
+      "port": 8013
     }
   ]
 }
