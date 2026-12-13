@@ -1,5 +1,5 @@
 ---
-title: My agent setup for research
+title: My agent setup for ML research
 date: 2026-11-21
 ---
 
