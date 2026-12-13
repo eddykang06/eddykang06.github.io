@@ -44,7 +44,7 @@ I’m interested in the foundations of diffusion and flow-based generative model
 
 # Projects
 
-I love building tools to optimize my daily work and make it more efficient. Check out some of them below!
+Here are some of my technical projects, as well as some tools I've built optimize my daily workflows for efficiency!
 
 ## research-interns
 - Links: [code](https://github.com/eddykang06/research-interns)
