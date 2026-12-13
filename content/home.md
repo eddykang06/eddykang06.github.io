@@ -44,6 +44,8 @@ I’m interested in the foundations of diffusion and flow-based generative model
 
 # Projects
 
+I love building tools to optimize my daily work and make it more efficient. Check out some of them below!
+
 ## research-interns
 - Links: [code](https://github.com/eddykang06/research-interns)
 - Description: A tmux-based, multi-agent pipeline for running research directions on Slurm clusters.
