@@ -1,6 +1,7 @@
 """Build the website from Markdown.
 
     content/home.md       -> index.html (bio, links, updates), research.html, projects.html
+                            (projects.html: `# Technical Projects` then `# Tools`)
     content/resume.md     -> resume.html
     content/blog/*.md     -> blog/<name>.html (linked as blog/<name>) and the list on blog/index.html
 
@@ -181,7 +182,7 @@ def cards(text):
 def build_home():
     text = strip_comments(read(CONTENT / "home.md"))
     home = sections(text, "# ")
-    for name in ["Bio", "Links", "Research", "Projects"]:
+    for name in ["Bio", "Links", "Research"]:
         if name not in home:
             fail(f'content/home.md is missing the "# {name}" heading')
     # optional news list, headed "# Updates" or "# Recent News"; the page shows whichever is used
@@ -250,11 +251,22 @@ def build_research(home):
     build_page("research.html", "Research", "Research by Eddy Kang.", "research", content)
 
 
+PROJECT_SECTIONS = ["Technical Projects", "Tools"]  # shown in this order on the projects page
+
+
 def build_projects(home):
-    content = (
-        '      <section class="section-header">\n        <h2>Projects</h2>\n      </section>\n\n'
-        f'      <section class="papers">\n{cards(home["Projects"])}      </section>\n\n'
-    )
+    """Each `# Technical Projects` / `# Tools` section: its heading, an optional blurb, then its cards."""
+    content = ""
+    for name in PROJECT_SECTIONS:
+        if name not in home:
+            continue
+        blurb, _, rest = ("\n" + home[name]).partition("\n## ")
+        content += (
+            f'      <section class="section-header">\n        <h2>{name}</h2>\n'
+            + (f"        <p>\n          {inline(blurb.strip())}\n        </p>\n" if blurb.strip() else "")
+            + "      </section>\n\n"
+            f'      <section class="papers">\n{cards("## " + rest) if rest else ""}      </section>\n\n'
+        )
     build_page("projects.html", "Projects", "Projects by Eddy Kang.", "projects", content)
 
 

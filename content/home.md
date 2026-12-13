@@ -42,15 +42,7 @@ I’m interested in the foundations of diffusion and flow-based generative model
 - Jun 2025: Started a research internship with the [Miller Lab](https://millerlab.omrf.org/) at the Oklahoma Medical Research Foundation.
 -->
 
-# Projects
-
-I love building tools to optimize my daily work and make it more efficient. Check out some of them below!
-
-## research-interns
-- Links: [code](https://github.com/eddykang06/research-interns)
-- Description: A tmux-based, multi-agent pipeline for running research directions on Slurm clusters.
-- Image: images/research-interns.webp
-- Hover: images/research-interns.mp4
+# Technical Projects
 
 ## mini-gLM: A Minimal Genomic Language Model
 - Links: [code](https://github.com/eddykang06/mini-gLM)
@@ -61,6 +53,16 @@ I love building tools to optimize my daily work and make it more efficient. Chec
 - Description: A modular XGBoost predictor and feature engineering pipeline for forecasting emergency department visit rates from multimodal public health data.
 - Image: images/staix-mat-density.webp
 - Hover: images/staix-mat-density.mp4
+
+# Tools
+
+I love building tools to optimize my daily work and make it more efficient. Check out some of them below!
+
+## research-interns
+- Links: [code](https://github.com/eddykang06/research-interns)
+- Description: A tmux-based, multi-agent pipeline for running research directions on Slurm clusters.
+- Image: images/research-interns.webp
+- Hover: images/research-interns.mp4
 
 <!-- Hidden for now: delete these comment marks to show Teaching on the research page again.
 # Teaching
