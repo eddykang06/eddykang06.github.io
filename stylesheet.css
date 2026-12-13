@@ -206,6 +206,18 @@ h2 {
   padding: 16px;
 }
 
+/* Section headings inside blog posts, kept smaller than the 22px post title. */
+.post-body h2 {
+  margin: 28px 0 8px;
+  font-size: calc(18px * var(--text-scale));
+}
+
+.post-body h3 {
+  margin: 22px 0 6px;
+  font-weight: 600;
+  font-size: calc(15px * var(--text-scale));
+}
+
 /* "* Equal contribution" under the Research blurb (added by build.py when an author has `*`). */
 .equal-note {
   margin: 6px 0 0;
