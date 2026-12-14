@@ -5,7 +5,8 @@ date: 2026-12-10
 
 *How to use this file: names that start with `_` are drafts and aren't published. Copy this file and rename it without the `_`. The file name becomes the URL, so `flow-matching.md` goes to `eddykang.com/blog/flow-matching`. Then change the title and date above (the date is always written as YYYY-MM-DD). Everything below is a made-up sample post that shows what each kind of formatting looks like.*
 
-This is a **synthetic sample post** to preview how blog posts render. None of it is real research.
+Modern, large-scale diffusion models are typically run in latent space. The setup is usually something like this.
+1. 
 
 ## The reconstruction-generalization tradeoff
 
