@@ -10,7 +10,7 @@ Modern, large-scale diffusion models are typically run in latent space. The setu
 4. Sample from the diffusion model, then pass these samples through the frozen decoder.
 5. Voila! Image generation!
 
-The motivation is simple: images are pretty big, and training diffusion models is pretty expensive. So, if we running diffusion on a latents saves cost and typically seems to do pretty well. But the problem here is that we've split the pipeline into two steps that don't communicate. In other words, why would latents trained purely for reconstruction be well-suited for diffusion? Further, why would samples that look good in latent space also look good when decoded?
+The motivation is simple: images are pretty big, and training diffusion models is pretty expensive. So, running diffusion on latents saves cost and typically seems to do pretty well. But the problem here is that we've split the pipeline into two steps that don't communicate. In other words, why would latents trained purely for reconstruction be well-suited for diffusion? Further, why would samples that look good in latent space also look good when decoded?
 
 ## The reconstruction-generation tradeoff
 
@@ -41,3 +41,5 @@ General layout:
 	- REPA and variants
 - Forays into other ideas?
 	- Ideas from the JEPA literature
+
+## References
