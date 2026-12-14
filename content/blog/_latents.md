@@ -5,10 +5,18 @@ date: 2026-12-10
 
 *How to use this file: names that start with `_` are drafts and aren't published. Copy this file and rename it without the `_`. The file name becomes the URL, so `flow-matching.md` goes to `eddykang.com/blog/flow-matching`. Then change the title and date above (the date is always written as YYYY-MM-DD). Everything below is a made-up sample post that shows what each kind of formatting looks like.*
 
-Modern, large-scale diffusion models are typically run in latent space. The setup is usually something like this.
-1. 
+Modern, large-scale diffusion models are typically run in latent space. (For image diffusion) the setup is usually something like this.
+1. Take a VAE pre-trained on a ton of images.
+2. Token your image data with the frozen encoder.
+3. Train a diffusion model on the raw encoder outputs.
+4. Sample from the diffusion model, then pass these samples through the frozen decoder.
+5. Voila! Image generation!
+
+The motivation is simple: images are pretty big, and training diffusion models is pretty expensive. So, if we running diffusion on a latents saves cost and typically seems to do pretty well. But the problem here is that we've split the pipeline into two steps that don't communicate. In other words, why would latents trained purely for reconstruction be well-suited for diffusion? Further, why would samples that look good in latent space also look good when decoded?
 
 ## The reconstruction-generalization tradeoff
+
+There's two for
 
 Diffusion models learn to reverse a noising process. Flow matching instead learns a *velocity field* that carries noise to data along simple paths. With the linear path $x_t = (1 - t)\,x_0 + t\,x_1$, the target velocity is just $u_t = x_1 - x_0$.
 
