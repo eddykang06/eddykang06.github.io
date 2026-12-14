@@ -9,7 +9,7 @@ Please reach out! I'm always open to discussion regarding my research interests.
 - [email](mailto:eddykang06@gmail.com)
 - [linkedin](https://www.linkedin.com/in/eddy-kang/)
 - [github](https://github.com/eddykang06)
-- x
+- [x](https://x.com/eddykang06)
 
 # Research
 <!-- Hidden for now: delete these comment marks to show this statement on the research page again.
