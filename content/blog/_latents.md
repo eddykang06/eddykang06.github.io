@@ -14,10 +14,14 @@ The motivation is simple: images are pretty big, and training diffusion models i
 
 ## The reconstruction-generation tradeoff
 
-So, assuming that we *do* want to run diffusion on latents (pixel-space alternatives have also shown success!) there's, competing two forces at play here. 
+So, assuming that we *do* want to run diffusion on latents (pixel-space alternatives are also gaining traction) there's competing two forces at play here. 
 
 ### Reconstruction 
-Ideally we want our latents to contain meaningful "stuff" about the original images! That might be semantic information, or geometric structure, or some other amorphous quality. But in the end, the point is that we need to be able to map back from latents to images with as little information loss as possible. That's role of reconstruction here. 
+Ideally we want our latents to contain meaningful "stuff" about the original images! That might be semantic information, or geometric structure, or some other amorphous quality. But in the end, the point is that we need to be able to map back from latents to images with as little information loss as possible. The typical approach is to minimize some sort of loss that takes the form
+
+
+
+That's the role of reconstruction here. 
 
 ### Generation
 
