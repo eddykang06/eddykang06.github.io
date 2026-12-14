@@ -9,13 +9,20 @@
 \maketitle
 
 
-Modern, large-scale diffusion models~\citep{ho2020ddpm} are typically run in latent space. The setup is usually something like this.
+Modern, large-scale diffusion models~\citep{ho2020ddpm} are typically run in latent space. The setup is usually something like this (Figure~\ref{fig:pipeline}).
 
 \begin{enumerate}
 \item Tokenize your image data using a frozen encoder from a pre-trained VAE.
 \item Train a diffusion model on the raw encoder outputs.
 \item Sample from the diffusion model, then pass these samples through the frozen decoder.
 \end{enumerate}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.65\linewidth]{pipeline.png}
+  \caption{The standard latent diffusion pipeline. The encoder $E$ and decoder $D$ come from a pre-trained VAE and stay frozen; only the diffusion model is trained, to predict the noise $\epsilon$ added to latents $z$.}
+  \label{fig:pipeline}
+\end{figure}
 
 \emph{Voila!} Latent diffusion! Image generation! The motivation is straight-forward: images are pretty big, and training diffusion models is pretty expensive. So, running diffusion on latents saves cost and typically seems to do pretty well. But the problem here is that we've split the pipeline into two steps that don't communicate. In other words, why would latents trained purely for reconstruction be well-suited for diffusion? Further, why would samples that look good in latent space also look good when decoded?
 
