@@ -42,4 +42,13 @@ General layout:
 - Forays into other ideas?
 	- Ideas from the JEPA literature
 
+## Direct regularization
+
+### Latent spectral structure
+
+
+## Training tokenizers and diffusers together
+
+## Aligning latents
+
 ## References

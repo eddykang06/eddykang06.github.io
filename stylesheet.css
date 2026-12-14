@@ -218,6 +218,50 @@ h2 {
   font-size: calc(15px * var(--text-scale));
 }
 
+.post-body h4 {
+  margin: 18px 0 6px;
+  font-weight: 600;
+  font-size: calc(14px * var(--text-scale));
+}
+
+/* LaTeX-style numbering, added automatically: ## is 1, ### is 1.1, #### is 1.1.1. */
+.post-body {
+  counter-reset: section;
+}
+
+.post-body h2 {
+  counter-increment: section;
+  counter-reset: subsection;
+}
+
+.post-body h3 {
+  counter-increment: subsection;
+  counter-reset: subsubsection;
+}
+
+.post-body h4 {
+  counter-increment: subsubsection;
+}
+
+.post-body h2::before {
+  content: counter(section);
+}
+
+.post-body h3::before {
+  content: counter(section) "." counter(subsection);
+}
+
+.post-body h4::before {
+  content: counter(section) "." counter(subsection) "." counter(subsubsection);
+}
+
+.post-body h2::before,
+.post-body h3::before,
+.post-body h4::before {
+  display: inline-block;
+  margin-right: 0.8em; /* the gap LaTeX leaves between the number and the title */
+}
+
 /* "* Equal contribution" under the Research blurb (added by build.py when an author has `*`). */
 .equal-note {
   margin: 6px 0 0;
