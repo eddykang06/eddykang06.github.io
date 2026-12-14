@@ -68,3 +68,8 @@ Includes Unified Latents
 
 ### REPA
 ## References
+
+1. Heek, J., Hoogeboom, E., Mensink, T., & Salimans, T. (2026). Unified Latents (UL): How to train your latents. *arXiv preprint arXiv:2602.17270*. [arXiv](https://arxiv.org/abs/2602.17270)
+2. Ho, J., Jain, A., & Abbeel, P. (2020). Denoising diffusion probabilistic models. *Advances in Neural Information Processing Systems (NeurIPS)*. [arXiv](https://arxiv.org/abs/2006.11239)
+3. Skorokhodov, I., Girish, S., Hu, B., Menapace, W., Li, Y., Abdal, R., Tulyakov, S., & Siarohin, A. (2025). Improving the diffusability of autoencoders. *International Conference on Machine Learning (ICML)*. [arXiv](https://arxiv.org/abs/2502.14831)
+4. Yu, S., Kwak, S., Jang, H., Jeong, J., Huang, J., Shin, J., & Xie, S. (2025). Representation alignment for generation: Training diffusion transformers is easier than you think. *International Conference on Learning Representations (ICLR)*. [arXiv](https://arxiv.org/abs/2410.06940)
