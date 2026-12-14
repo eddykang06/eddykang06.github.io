@@ -26,4 +26,19 @@ So, the question now is:
 
 *How do we obtain latents that are both diffusable and meaningful?* 
 
-My goal here is to explore and 
+My goal here is to explore and outline some of the strategies that allows us to address the reconstruction-generation tradeoff. 
+
+
+
+General layout:
+- Direct regularization
+	- Standard VAEs already kind of do this
+	- Scale equivariance
+	- SIG-Reg style stuff?
+- Unifying the training schemes
+	- The paper where they like use the same network for both, viewing both as information recovery objectives (forgot the name)
+	- Unified Latents 
+- Aligning latents to pretrained feature?
+	- REPA and variants
+- Forays into other ideas?
+	- Ideas from the JEPA literature
