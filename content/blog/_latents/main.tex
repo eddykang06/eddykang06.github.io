@@ -1,0 +1,88 @@
+\documentclass{eddyblog}
+\input{macros}
+
+\title{How to make good latents for diffusion}
+\date{2026-12-10}
+% \blogimage{cover.png}  % optional: shown in the blog list and in link previews
+
+\begin{document}
+\maketitle
+
+Modern, large-scale diffusion models are typically run in latent space. The setup is usually something like this.
+
+\begin{enumerate}
+\item Take a VAE pre-trained on a ton of images.
+\item Tokenize your image data with the frozen encoder.
+\item Train a diffusion model on the raw encoder outputs.
+\item Sample from the diffusion model, then pass these samples through the frozen decoder.
+\item Voila! Image generation!
+\end{enumerate}
+
+The motivation is simple: images are pretty big, and training diffusion models is pretty expensive. So, running diffusion on latents saves cost and typically seems to do pretty well. But the problem here is that we've split the pipeline into two steps that don't communicate. In other words, why would latents trained purely for reconstruction be well-suited for diffusion? Further, why would samples that look good in latent space also look good when decoded?
+
+\section{The reconstruction-generation tradeoff}
+
+So, assuming that we \emph{do} want to run diffusion on latents (pixel-space alternatives are also gaining traction) there's competing two forces at play here.
+
+\subsection{Reconstruction}
+
+Ideally we want our latents to contain meaningful ``stuff'' about the original images! That might be semantic information, or geometric structure, or some other amorphous quality. But in the end, the point is that we need to be able to map back from latents to images with as little information loss as possible. The typical approach is to minimize some sort of loss that takes the form
+
+That's the role of reconstruction here.
+
+\subsection{Generation}
+
+So, the question now is:
+
+\emph{How do we obtain latents that are both diffusable and meaningful?}
+
+My goal here is to explore and outline some of the strategies that allows us to address the reconstruction-generation tradeoff.
+
+General layout:
+\begin{itemize}
+\item Direct regularization
+  \begin{itemize}
+    \item Standard VAEs already kind of do this
+    \item Scale equivariance
+    \item SIG-Reg style stuff?
+  \end{itemize}
+\item Unifying the training schemes
+  \begin{itemize}
+    \item The paper where they like use the same network for both, viewing both as information recovery objectives (forgot the name)
+    \item Unified Latents
+  \end{itemize}
+\item Aligning latents to pretrained feature?
+  \begin{itemize}
+    \item REPA and variants
+  \end{itemize}
+\item Forays into other ideas?
+  \begin{itemize}
+    \item Ideas from the JEPA literature
+  \end{itemize}
+\end{itemize}
+
+\section{Direct regularization}
+
+\subsection{Standard VAEs}
+
+Standard VAEs actually do regularize latents via the ELBO:
+
+\[\mathcal{L}(\theta) = \mathbb{E}|| \hat{x} - x||^2 + \text{KL}(\varphi||\mathcal{N}(0, I_d))\]
+
+\subsection{Targeting spectral structure}
+
+\subsection{Imposing a diffusion prior}
+
+Includes Unified Latents
+
+\section{Training tokenizers and diffusers together}
+
+\subsection{Latent collapse}
+
+\section{Representation alignment}
+
+\subsection{REPA}
+
+\nocite{heek2026unified, ho2020ddpm, skorokhodov2025diffusability, yu2025repa}
+\bibliography{refs}
+\end{document}

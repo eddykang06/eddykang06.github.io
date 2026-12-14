@@ -1,0 +1,22 @@
+\documentclass{eddyblog}
+\input{macros}
+
+\title{My agent setup for ML research}
+\date{2026-11-21}
+% \blogimage{cover.png}  % optional: shown in the blog list and in link previews
+
+\begin{document}
+\maketitle
+
+Files whose name starts with \texttt{\_} are drafts and are not published. Copy this file, rename it (the file name becomes the URL, e.g.~\texttt{flow-matching.md} $\to$ \texttt{eddykang.com/blog/flow-matching}), and change the title and date.
+
+Inline math uses single dollar signs: the loss is \(\mathcal{L}(\theta) = \mathbb{E}_{t, x}\left[\lVert v_\theta(x_t, t) - u_t \rVert^2\right]\).
+
+Display math uses double dollar signs:
+
+\[\frac{d x_t}{d t} = v_\theta(x_t, t), \qquad x_0 \sim \mathcal{N}(0, I).\]
+
+Regular Markdown works too: \textbf{bold}, \emph{italic}, \href{https://example.com}{links}, lists, and code blocks.
+
+\bibliography{refs}
+\end{document}

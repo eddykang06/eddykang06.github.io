@@ -1,0 +1,99 @@
+% A made-up sample post that shows every kind of formatting a post can use.
+% To start a new post: copy this folder, rename it (the folder name becomes the
+% URL, so flow-matching/ goes to eddykang.com/blog/flow-matching), and change the
+% title and date. Folders whose name starts with _ are drafts and aren't published.
+% In Overleaf, set Menu -> Main document to the post's main.tex to compile it.
+\documentclass{eddyblog}
+\input{macros}
+
+\title{Notes on Flow Matching for Protein Backbones}
+\date{2026-12-10}
+\blogimage{cover.png}  % optional: shown in the blog list and in link previews
+
+\begin{document}
+\maketitle
+
+This is a \textbf{synthetic sample post} to preview how blog posts render. None of it is real research.
+
+\section{Why flow matching?}
+
+Diffusion models \citep{ho2020ddpm} learn to reverse a noising process. Flow matching instead learns a \emph{velocity field} that carries noise to data along simple paths. With the linear path $x_t = (1 - t)\,x_0 + t\,x_1$, the target velocity is just $u_t = x_1 - x_0$.
+
+The training objective is a plain regression:
+\begin{equation}
+  \mathcal{L}(\theta) = \E_{t \sim \mathcal{U}[0,1],\; x_0, x_1}\left[\norm{v_\theta(x_t, t) - (x_1 - x_0)}^2\right].
+  \label{eq:fm}
+\end{equation}
+At sampling time, integrate the ODE $\frac{dx_t}{dt} = v_\theta(x_t, t)$ from $t = 0$ to $t = 1$. Equation~\eqref{eq:fm} uses the macros \verb|\E| and \verb|\norm| from macros.tex.
+
+Multi-line equations use \texttt{align}:
+\begin{align}
+  x_{t + \Delta t} &= x_t + \Delta t\, v_\theta(x_t, t), \\
+  \hat{x}_1 &= \argmin_{x} \KL(p \,\|\, q).
+\end{align}
+
+\section{What I tried}
+
+\begin{enumerate}
+  \item Train on backbone frames from a small structure set.
+  \item Compare Euler and midpoint integration.
+  \item Measure designability at 10, 50 and 100 steps.
+\end{enumerate}
+
+Some quick observations:
+\begin{itemize}
+  \item Fewer steps hurt less than expected.\footnote{Footnotes work too, and are collected at the end of the post.}
+  \item Midpoint integration was worth its extra cost below 20 steps.
+  \item The model sometimes produced \emph{knotted} loops, a known failure mode.
+\end{itemize}
+
+\subsection{Results}
+
+\begin{table}[h]
+  \centering
+  \begin{tabular}{rlr}
+    \toprule
+    Steps & Integrator & Designability \\
+    \midrule
+    10  & Euler    & 0.41 \\
+    10  & Midpoint & 0.58 \\
+    50  & Euler    & 0.66 \\
+    100 & Euler    & 0.69 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Designability by number of sampling steps.}
+\end{table}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.4\linewidth]{cover.png}
+  \caption{Figures go in the post's folder. Use PNG or JPG, which both the PDF and the web page can show.}
+\end{figure}
+
+\subsubsection{Code}
+
+\begin{lstlisting}[language=Python]
+def sample(model, x0, steps=50):
+    dt = 1.0 / steps
+    x = x0
+    for i in range(steps):
+        x = x + dt * model(x, i * dt)
+    return x
+\end{lstlisting}
+
+\begin{theorem}
+Theorems, lemmas, propositions and definitions are set up in macros.tex.
+\end{theorem}
+
+\begin{quote}
+Flow matching makes the training loss boring, which is exactly what you want.
+\end{quote}
+
+Inline code like \texttt{torch.compile} and \href{https://example.com}{links} work too. \citet{skorokhodov2025diffusability} is a citation with the author's name in the sentence.
+
+\section*{Acknowledgements}
+
+Unnumbered sections use \verb|\section*|.
+
+\bibliography{refs}
+\end{document}

@@ -2,17 +2,20 @@
 
     content/home.md       -> index.html (bio, links, updates), research.html, projects.html
     content/resume.md     -> resume.html
-    content/blog/*.md     -> blog/<name>.html (linked as blog/<name>) and the list on blog/index.html
+    content/blog/<name>/main.tex -> blog/<name>/index.html (via Pandoc) and the list on blog/index.html
 
-Output goes to _site/. Run `python build.py` (needs `pip install markdown`).
+Output goes to _site/. Run `python build.py` (needs `pip install markdown` and Pandoc);
+`python build.py --drafts` also builds the blog drafts (folders starting with _) to preview them.
 """
 
 import datetime
 import html
+import os
 import re
 import shutil
+import subprocess
+import sys
 from pathlib import Path
-from urllib.parse import urljoin
 
 import markdown
 
@@ -300,58 +303,174 @@ def build_resume():
 
 
 # ---------- blog ----------
+# Each post is a folder under content/blog/ holding main.tex (written in Overleaf) and its
+# figures. Pandoc turns main.tex into HTML; the rest of this section numbers equations,
+# figures and tables the way LaTeX does, then fills in templates/post.html.
+# Folders whose name starts with "_" are drafts and aren't published.
 
-MATH = re.compile(r"\$\$.+?\$\$|(?<![\\$])\$(?!\s)[^$\n]+?(?<!\s)\$", re.S)
-
-
-def render_post(text):
-    """Markdown to HTML, leaving $...$ and $$...$$ untouched for KaTeX."""
-    saved = []
-
-    def stash(m):
-        saved.append(m.group(0))
-        return f"MATHPLACEHOLDER{len(saved) - 1}X"
-
-    body = markdown.markdown(MATH.sub(stash, text), extensions=["fenced_code", "tables"])
-    return re.sub(r"MATHPLACEHOLDER(\d+)X", lambda m: html.escape(saved[int(m.group(1))], quote=False), body)
+PANDOC_TEMPLATE = "$title$\n<!--DATE-->\n$date$\n<!--BODY-->\n$body$\n"
+ASSETS = {".png", ".jpg", ".jpeg", ".gif", ".svg", ".webp", ".mp4", ".webm"}  # copied next to the page
 
 
-def parse_post(path):
-    text = read(path)
-    m = re.match(r"---\n(.*?)\n---\n(.*)", text, re.S)
-    if not m:
-        fail(f"{path.name} needs a header with title and date (see content/blog/_example.md)")
-    meta = dict(line.split(":", 1) for line in m.group(1).split("\n") if ":" in line)
-    meta = {k.strip().lower(): v.strip() for k, v in meta.items()}
-    if "title" not in meta or "date" not in meta:
-        fail(f"{path.name} needs both 'title:' and 'date:' in its header")
+def pandoc():
+    """The pandoc executable: on the PATH, or where the Windows installer puts it."""
+    found = shutil.which("pandoc") or shutil.which(str(Path.home() / "AppData/Local/Pandoc/pandoc.exe"))
+    if not found:
+        fail("Pandoc isn't installed (see https://pandoc.org/installing.html)")
+    return found
+
+
+def tex_without_comments(text):
+    return re.sub(r"(?<!\\)%.*", "", text)
+
+
+def split_rows(body):
+    """Split an align/gather body into rows at top-level \\\\ (not inside a nested environment)."""
+    rows, depth, start = [], 0, 0
+    for m in re.finditer(r"\\begin\{|\\end\{|\\\\", body):
+        if m.group() == "\\begin{":
+            depth += 1
+        elif m.group() == "\\end{":
+            depth -= 1
+        elif depth == 0:
+            rows.append(body[start:m.start()])
+            start = m.end()
+    rows.append(body[start:])
+    return rows
+
+
+def number_equations(page, labels):
+    """KaTeX can't follow \\label/\\eqref, so number display equations here, as LaTeX would:
+    each row of equation/align/gather gets \\tag{n} unless it has \\nonumber or \\notag."""
+    count = 0
+    numbered = ("equation", "align", "gather", "multline", "flalign", "alignat")
+
+    def env(m):
+        nonlocal count
+        name, body = m.group(1), m.group(2)
+        rows = split_rows(body) if name != "equation" and name != "multline" else [body]
+        anchor = ""
+        for i, row in enumerate(rows):
+            label = re.search(r"\\label\{([^}]*)\}", row)
+            row = re.sub(r"\\label\{[^}]*\}", "", row)
+            if re.search(r"\\(nonumber|notag)\b", row):
+                row = re.sub(r"\\(nonumber|notag)\b", "", row)
+            elif row.strip():
+                count += 1
+                row += f" \\tag{{{count}}}"
+                if label:
+                    labels[label.group(1)] = f"({count})"
+                    anchor = anchor or label.group(1)
+            rows[i] = row
+        joined = "\\\\".join(rows) if name not in ("equation", "multline") else rows[0]
+        return f"\\begin{{{name}*}}{joined}\\end{{{name}*}}", anchor
+
+    def block(m):
+        inner = m.group(1)
+        found = re.match(r"\s*\\begin\{(" + "|".join(numbered) + r")\}(.*)\\end\{\1\}\s*$", inner, re.S)
+        if not found:
+            return m.group(0)
+        tex, anchor = env(found)
+        ident = f' id="{html.escape(anchor)}"' if anchor else ""
+        return f'<span class="math display"{ident}>\\[{tex}\\]</span>'
+
+    return re.sub(r'<span class="math display">\\\[(.*?)\\\]</span>', block, page, flags=re.S)
+
+
+def number_figures(page, labels):
+    """Label captions "Figure 1." / "Table 1." as LaTeX does, and remember \\label ids for \\ref."""
+    for kind, tag in (("Figure", "figcaption"), ("Table", "caption")):
+        count = 0
+
+        def caption(m):
+            nonlocal count
+            count += 1
+            # the label sits on the enclosing figure/table/div; find the nearest id before the caption
+            before = page[:m.start()]
+            opener = "<figure" if kind == "Figure" else "<table"
+            start = before.rfind(opener)
+            ident = re.search(r'id="([^"]+)"', before[before.rfind("<div", 0, start) if kind == "Table" else start:])
+            if ident:
+                labels[ident.group(1)] = str(count)
+            return f"<{tag}><strong>{kind} {count}.</strong> "
+
+        page = re.sub(f"<{tag}>", caption, page)
+    return page
+
+
+def number_sections(page, labels):
+    """Remember each numbered heading's number (1, 1.1, 1.1.1) so \\ref can print it.
+    The numbers themselves are drawn by stylesheet.css."""
+    counts = [0, 0, 0]
+    for m in re.finditer(r'<h([234])( class="[^"]*")? id="([^"]+)"', page):
+        if m.group(2) and "unnumbered" in m.group(2):
+            continue
+        level = int(m.group(1)) - 2
+        counts[level] += 1
+        counts[level + 1:] = [0] * (2 - level)
+        labels[m.group(3)] = ".".join(str(c) for c in counts[:level + 1])
+
+
+def resolve_refs(page, labels):
+    """Replace Pandoc's "[label]" placeholders for \\ref and \\eqref with the numbers."""
+    def ref(m):
+        target = m.group(2)
+        text = labels.get(target, "??")
+        if m.group(1) == "eqref" and not text.startswith("("):
+            text = f"({text})"
+        return f'<a href="#{html.escape(target)}">{text}</a>'
+    return re.sub(r'<a href="#[^"]*" data-reference-type="(\w+)" data-reference="([^"]+)">[^<]*</a>', ref, page)
+
+
+def parse_post(folder, template_file):
+    path = folder / "main.tex"
+    tex = tex_without_comments(read(path))
+    if not re.search(r"\\title\{", tex) or not re.search(r"\\date\{", tex):
+        fail(f"{folder.name}/main.tex needs \\title{{...}} and \\date{{YYYY-MM-DD}} (see content/blog/_example)")
+    # Pandoc can't find \input{macros} by itself, so paste macros.tex in where the post loads it.
+    source = re.sub(r"\\input\{macros(\.tex)?\}", lambda m: read(CONTENT / "blog" / "macros.tex"), read(path))
+    result = subprocess.run(
+        [pandoc(), "--from=latex", f"--resource-path=.{os.pathsep}..", "--to=html5", "--math-method=mathjax", "--citeproc",
+         "--shift-heading-level-by=1", "--wrap=none", f"--template={template_file}",
+         "--metadata=reference-section-title:References", "--metadata=link-citations:true"],
+        input=source, cwd=folder, capture_output=True, text=True, encoding="utf-8",
+    )
+    if result.returncode != 0:
+        fail(f"Pandoc couldn't read {folder.name}/main.tex:\n{result.stderr}")
+    title, _, rest = result.stdout.partition("<!--DATE-->")
+    date_text, _, body = rest.partition("<!--BODY-->")
     try:
-        date = datetime.date.fromisoformat(meta["date"])
+        date = datetime.date.fromisoformat(date_text.strip())
     except ValueError:
-        fail(f"{path.name}: date must look like 2026-11-21")
-    # optional `image:` — a file saved next to the post (content/blog/latents.png) or under images/
-    image = meta.get("image", "")
-    if image and not ((CONTENT / "blog" / image).is_file() or (ROOT / image).is_file()):
-        fail(f"{path.name}: image '{image}' not found in content/blog/ or the site folder")
-    return {"slug": path.stem, "title": meta["title"], "date": date, "image": image, "body": m.group(2)}
+        fail(f"{folder.name}/main.tex: \\date must look like 2026-11-21, not '{date_text.strip()}'")
+    image = re.search(r"\\blogimage\{([^}]*)\}", tex)
+    image = image.group(1).strip() if image else ""
+    if image and not (folder / image).is_file():
+        fail(f"{folder.name}/main.tex: \\blogimage file '{image}' isn't in the post's folder")
 
-
-def post_image(p):
-    """The post's image as a path from blog/, or the placeholder when it has none."""
-    image = p["image"] or "images/placeholder.svg"
-    return image if (CONTENT / "blog" / image).is_file() else "../" + image
+    # Pandoc writes \DeclareMathOperator macros as \mathop{\mathrm{argmin}}, which KaTeX
+    # sets with the subscript beside it; \operatorname* puts it underneath, as LaTeX does.
+    body = re.sub(r"\\mathop\{\\mathrm\{([^{}]*)\}\}(?=\s*_)", r"\\operatorname*{\1}", body)
+    labels = {}
+    body = number_equations(body, labels)
+    body = number_figures(body, labels)
+    number_sections(body, labels)
+    body = resolve_refs(body, labels)
+    return {"slug": folder.name.lstrip("_"), "folder": folder, "title": title.strip(), "date": date,
+            "image": image, "body": body.strip()}
 
 
 def post_card(p):
     """One entry in the blog list: the image on the left (as on the research page), title and date on the right."""
-    title, href = html.escape(p["title"]), p["slug"]
+    href = f'{p["slug"]}/'
+    image = f'{p["slug"]}/{p["image"]}' if p["image"] else "../images/placeholder.svg"
     return (
         '      <article class="paper">\n'
         '        <div class="paper-media">\n'
-        f'          <a class="one" href="{href}"><img src="{html.escape(post_image(p))}" alt="" width="160" height="160"></a>\n'
+        f'          <a class="one" href="{href}"><img src="{html.escape(image)}" alt="" width="160" height="160"></a>\n'
         "        </div>\n"
         '        <div class="paper-info">\n'
-        f'          <a class="papertitle" href="{href}">{title}</a>\n'
+        f'          <a class="papertitle" href="{href}">{p["title"]}</a>\n'
         f'          <div class="paper-venue">{p["date"]:%b %Y}</div>\n'
         "        </div>\n"
         "      </article>\n"
@@ -361,34 +480,37 @@ def post_card(p):
 def build_blog():
     out = OUT / "blog"
     out.mkdir()
-    posts = sorted(
-        (parse_post(p) for p in (CONTENT / "blog").glob("*.md") if not p.name.startswith("_")),
-        key=lambda p: p["date"],
-        reverse=True,
-    )
+    drafts = "--drafts" in sys.argv  # `python build.py --drafts` also builds _drafts, to preview them locally
+    folders = [f for f in (CONTENT / "blog").iterdir()
+               if f.is_dir() and (drafts or not f.name.startswith("_")) and (f / "main.tex").is_file()]
+    template_file = OUT / "pandoc-template.html"
+    template_file.write_text(PANDOC_TEMPLATE, encoding="utf-8")
+    posts = sorted((parse_post(f, template_file) for f in folders), key=lambda p: p["date"], reverse=True)
+    template_file.unlink()
 
     for p in posts:
-        d = p["date"]
+        d, page_dir = p["date"], out / p["slug"]
+        page_dir.mkdir()
+        og_image = (f'    <meta property="og:image" content="https://eddykang.com/blog/{p["slug"]}/{html.escape(p["image"])}">\n'
+                    if p["image"] else "")
         page = render(
-            "post.html", nav=topbar("blog", "../"),
-            title=html.escape(p["title"]),
-            slug=p["slug"],
-            og_image=(f'    <meta property="og:image" content="{html.escape(urljoin("https://eddykang.com/blog/", post_image(p)))}">\n'
-                      if p["image"] else ""),
+            "post.html", nav=topbar("blog", "../../"),
+            title=p["title"], plain_title=html.escape(re.sub(r"<[^>]+>", "", p["title"])),
+            slug=p["slug"], og_image=og_image,
             date=f"{d:%B} {d.day}, {d.year}",
-            body=render_post(p["body"]),
+            body=p["body"],
         )
-        (out / f"{p['slug']}.html").write_text(page, encoding="utf-8")
+        (page_dir / "index.html").write_text(page, encoding="utf-8")
+        for f in p["folder"].rglob("*"):  # figures and other files saved with the post
+            if f.is_file() and f.suffix.lower() in ASSETS:
+                target = page_dir / f.relative_to(p["folder"])
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy(f, target)
 
     listing = ('      <section class="papers">\n' + "".join(post_card(p) for p in posts) + "      </section>\n") if posts else ""
     empty = "" if posts else "        <p>Coming soon!</p>\n"
     (out / "index.html").write_text(
         render("blog.html", nav=topbar("blog", "../"), empty=empty, posts=listing), encoding="utf-8")
-
-    # images and other files saved next to posts
-    for f in (CONTENT / "blog").iterdir():
-        if f.is_file() and f.suffix != ".md":
-            shutil.copy(f, out / f.name)
 
 
 if __name__ == "__main__":

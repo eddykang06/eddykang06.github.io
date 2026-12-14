@@ -2,21 +2,21 @@
 <html lang="en">
   <head>
     <meta charset="utf-8">
-    <title>{{title}} - Eddy Kang</title>
+    <title>{{plain_title}} - Eddy Kang</title>
     <meta name="author" content="Eddy Kang">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light">
-    <link rel="canonical" href="https://eddykang.com/blog/{{slug}}">
-    <meta property="og:title" content="{{title}}">
-{{og_image}}    <link rel="icon" type="image/png" sizes="32x32" href="../images/favicon/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="../images/favicon/favicon-16x16.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="../images/favicon/apple-touch-icon.png">
+    <link rel="canonical" href="https://eddykang.com/blog/{{slug}}/">
+    <meta property="og:title" content="{{plain_title}}">
+{{og_image}}    <link rel="icon" type="image/png" sizes="32x32" href="../../images/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../images/favicon/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../../images/favicon/apple-touch-icon.png">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" type="text/css" href="../stylesheet.css">
+    <link rel="stylesheet" type="text/css" href="../../stylesheet.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css">
-    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js"
-      onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}], throwOnError: false});"></script>
+    <!-- Pandoc wraps each formula in <span class="math inline|display">\(...\)</span>; KaTeX draws them. -->
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"
+      onload="document.querySelectorAll('.post-body .math').forEach(el => katex.render(el.textContent.slice(2, -2), el, {displayMode: el.classList.contains('display'), throwOnError: false}));"></script>
 {{analytics}}  </head>
 
   <body>

@@ -1,0 +1,26 @@
+% macros.tex: shared by every blog post. Every post loads it with \input{macros},
+% and the website gets the same definitions, so a macro works in both.
+%
+% Add your own below. Use \newcommand, \renewcommand and \DeclareMathOperator.
+% Keep this file to definitions only (no \usepackage): the website can't load
+% packages, and the post format (eddyblog.cls) already has amsmath, amssymb,
+% mathtools and bm.
+
+% ---------- sets and probability ----------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathcal{N}}
+\newcommand{\E}{\mathbb{E}}
+\DeclareMathOperator{\KL}{KL}
+\DeclareMathOperator*{\argmin}{arg\,min}
+\DeclareMathOperator*{\argmax}{arg\,max}
+
+% ---------- norms and brackets ----------
+\newcommand{\norm}[1]{\left\lVert #1 \right\rVert}
+\newcommand{\abs}[1]{\left\lvert #1 \right\rvert}
+
+% ---------- theorems ----------
+% \begin{theorem} ... \end{theorem}, and the same for the others.
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{definition}{Definition}

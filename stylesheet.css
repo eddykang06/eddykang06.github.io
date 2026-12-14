@@ -267,6 +267,105 @@ h2 {
   margin-right: 0.8em; /* the gap LaTeX leaves between the number and the title */
 }
 
+/* \section* (and References): no number, and the count carries on as in LaTeX. */
+.post-body h2.unnumbered,
+.post-body h3.unnumbered,
+.post-body h4.unnumbered {
+  counter-increment: none;
+}
+
+.post-body .unnumbered::before {
+  content: none;
+}
+
+/* ---------- the rest of what Pandoc produces from a post's main.tex ---------- */
+
+.post-body .math.display {
+  display: block;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* The padding stops equation numbers from causing a 2px scrollbar. */
+.post-body .math.display .katex-display {
+  margin: 0.6em 0;
+  padding: 0 2px;
+}
+
+.post-body figure {
+  margin: 18px 0;
+  text-align: center;
+}
+
+.post-body figure img {
+  max-width: 100%;
+  height: auto;
+}
+
+.post-body figcaption,
+.post-body table caption {
+  margin-top: 6px;
+  font-size: calc(13px * var(--text-scale));
+  text-align: left;
+}
+
+/* Tables look like LaTeX's booktabs: rules at the top, under the header, and at the bottom. */
+.post-body table {
+  margin: 18px auto;
+  border-collapse: collapse;
+  border-top: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+}
+
+.post-body table caption {
+  caption-side: bottom;
+}
+
+.post-body th {
+  border-bottom: 1px solid currentColor;
+}
+
+.post-body th,
+.post-body td {
+  padding: 3px 12px;
+}
+
+.post-body pre {
+  padding: 10px 12px;
+  overflow-x: auto;
+  background: #f6f6f6;
+  border-radius: 4px;
+  font-size: calc(13px * var(--text-scale));
+}
+
+.post-body code {
+  font-family: var(--font-mono);
+}
+
+.post-body blockquote {
+  margin: 12px 0;
+  padding-left: 14px;
+  border-left: 3px solid #dddddd;
+  color: #444444;
+}
+
+/* References: one entry per paragraph with a hanging indent. */
+.post-body .references .csl-entry {
+  margin-bottom: 8px;
+  padding-left: 2em;
+  text-indent: -2em;
+}
+
+.post-body .footnotes {
+  margin-top: 24px;
+  font-size: calc(13px * var(--text-scale));
+}
+
+.post-body .footnotes hr {
+  border: none;
+  border-top: 1px solid #dddddd;
+}
+
 /* "* Equal contribution" under the Research blurb (added by build.py when an author has `*`). */
 .equal-note {
   margin: 6px 0 0;
