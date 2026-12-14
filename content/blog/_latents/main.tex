@@ -44,7 +44,7 @@ The simplest idea here is to directly impose regularization on the latents by
 
 \subsection{Standard VAEs}
 
-Standard VAEs actually do regularize latents via the ELBO:
+Standard VAEs seek to encodeactually do regularize latents via the ELBO:
 
 \[\mathcal{L}(\theta) = \mathbb{E}|| \hat{x} - x||^2 + \text{KL}(\varphi||\mathcal{N}(0, I_d))\]
 
