@@ -2,10 +2,10 @@
 title: How to make good latents for diffusion
 date: 2026-12-10
 ---
-Modern, large-scale diffusion models are typically run in latent space. (For image diffusion) the setup is usually something like this.
+Modern, large-scale diffusion models are typically run in latent space. The setup is usually something like this.
 
 1. Take a VAE pre-trained on a ton of images.
-2. Token your image data with the frozen encoder.
+2. Tokenize your image data with the frozen encoder.
 3. Train a diffusion model on the raw encoder outputs.
 4. Sample from the diffusion model, then pass these samples through the frozen decoder.
 5. Voila! Image generation!
