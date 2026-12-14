@@ -62,7 +62,9 @@ Includes Unified Latents
 
 ## Training tokenizers and diffusers together
 
-## Aligning latents
+### Latent collapse
+
+## Representation alignment
 
 ### REPA
 ## References
