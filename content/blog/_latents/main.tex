@@ -8,17 +8,18 @@
 \begin{document}
 \maketitle
 
+
 Modern, large-scale diffusion models are typically run in latent space. The setup is usually something like this.
 
 \begin{enumerate}
-\item Take a VAE pre-trained on a ton of images.
-\item Tokenize your image data with the frozen encoder.
+\item Tokenize your image data using a frozen encoder from a pre-trained VAE.
 \item Train a diffusion model on the raw encoder outputs.
 \item Sample from the diffusion model, then pass these samples through the frozen decoder.
-\item Voila! Image generation!
 \end{enumerate}
 
-The motivation is simple: images are pretty big, and training diffusion models is pretty expensive. So, running diffusion on latents saves cost and typically seems to do pretty well. But the problem here is that we've split the pipeline into two steps that don't communicate. In other words, why would latents trained purely for reconstruction be well-suited for diffusion? Further, why would samples that look good in latent space also look good when decoded?
+\emph{Voila!} Latent diffusion! Image generation! The motivation is straight-forward: images are pretty big, and training diffusion models is pretty expensive. So, running diffusion on latents saves cost and typically seems to do pretty well. But the problem here is that we've split the pipeline into two steps that don't communicate. In other words, why would latents trained purely for reconstruction be well-suited for diffusion? Further, why would samples that look good in latent space also look good when decoded?
+
+Through this blog post, my goal is to track recent developments in addressing this problem. 
 
 \section{The reconstruction-generation tradeoff}
 
@@ -36,32 +37,10 @@ So, the question now is:
 
 \emph{How do we obtain latents that are both diffusable and meaningful?}
 
-My goal here is to explore and outline some of the strategies that allows us to address the reconstruction-generation tradeoff.
-
-General layout:
-\begin{itemize}
-\item Direct regularization
-  \begin{itemize}
-    \item Standard VAEs already kind of do this
-    \item Scale equivariance
-    \item SIG-Reg style stuff?
-  \end{itemize}
-\item Unifying the training schemes
-  \begin{itemize}
-    \item The paper where they like use the same network for both, viewing both as information recovery objectives (forgot the name)
-    \item Unified Latents
-  \end{itemize}
-\item Aligning latents to pretrained feature?
-  \begin{itemize}
-    \item REPA and variants
-  \end{itemize}
-\item Forays into other ideas?
-  \begin{itemize}
-    \item Ideas from the JEPA literature
-  \end{itemize}
-\end{itemize}
-
 \section{Direct regularization}
+
+The simplest idea here is to directly impose regularization on the latents by 
+
 
 \subsection{Standard VAEs}
 
