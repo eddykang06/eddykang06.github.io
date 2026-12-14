@@ -2,10 +2,8 @@
 title: How to make good latents for diffusion
 date: 2026-12-10
 ---
-
-*How to use this file: names that start with `_` are drafts and aren't published. Copy this file and rename it without the `_`. The file name becomes the URL, so `flow-matching.md` goes to `eddykang.com/blog/flow-matching`. Then change the title and date above (the date is always written as YYYY-MM-DD). Everything below is a made-up sample post that shows what each kind of formatting looks like.*
-
 Modern, large-scale diffusion models are typically run in latent space. (For image diffusion) the setup is usually something like this.
+
 1. Take a VAE pre-trained on a ton of images.
 2. Token your image data with the frozen encoder.
 3. Train a diffusion model on the raw encoder outputs.
@@ -31,6 +29,7 @@ My goal here is to explore and outline some of the strategies that allows us to 
 
 
 General layout:
+
 - Direct regularization
 	- Standard VAEs already kind of do this
 	- Scale equivariance

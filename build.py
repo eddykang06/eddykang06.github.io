@@ -12,6 +12,7 @@ import html
 import re
 import shutil
 from pathlib import Path
+from urllib.parse import urljoin
 
 import markdown
 
@@ -328,7 +329,33 @@ def parse_post(path):
         date = datetime.date.fromisoformat(meta["date"])
     except ValueError:
         fail(f"{path.name}: date must look like 2026-11-21")
-    return {"slug": path.stem, "title": meta["title"], "date": date, "body": m.group(2)}
+    # optional `image:` — a file saved next to the post (content/blog/latents.png) or under images/
+    image = meta.get("image", "")
+    if image and not ((CONTENT / "blog" / image).is_file() or (ROOT / image).is_file()):
+        fail(f"{path.name}: image '{image}' not found in content/blog/ or the site folder")
+    return {"slug": path.stem, "title": meta["title"], "date": date, "image": image, "body": m.group(2)}
+
+
+def post_image(p):
+    """The post's image as a path from blog/, or the placeholder when it has none."""
+    image = p["image"] or "images/placeholder.svg"
+    return image if (CONTENT / "blog" / image).is_file() else "../" + image
+
+
+def post_card(p):
+    """One entry in the blog list: the image on the left (as on the research page), title and date on the right."""
+    title, href = html.escape(p["title"]), p["slug"]
+    return (
+        '      <article class="paper">\n'
+        '        <div class="paper-media">\n'
+        f'          <a class="one" href="{href}"><img src="{html.escape(post_image(p))}" alt="" width="160" height="160"></a>\n'
+        "        </div>\n"
+        '        <div class="paper-info">\n'
+        f'          <a class="papertitle" href="{href}">{title}</a>\n'
+        f'          <div class="paper-venue">{p["date"]:%b %Y}</div>\n'
+        "        </div>\n"
+        "      </article>\n"
+    )
 
 
 def build_blog():
@@ -346,19 +373,17 @@ def build_blog():
             "post.html", nav=topbar("blog", "../"),
             title=html.escape(p["title"]),
             slug=p["slug"],
+            og_image=(f'    <meta property="og:image" content="{html.escape(urljoin("https://eddykang.com/blog/", post_image(p)))}">\n'
+                      if p["image"] else ""),
             date=f"{d:%B} {d.day}, {d.year}",
             body=render_post(p["body"]),
         )
         (out / f"{p['slug']}.html").write_text(page, encoding="utf-8")
 
-    if posts:
-        listing = "".join(
-            f'        <p>{p["date"]:%b %Y} &nbsp;/&nbsp; <a href="{p["slug"]}">{html.escape(p["title"])}</a></p>\n'
-            for p in posts
-        )
-    else:
-        listing = "        <p>Coming soon!</p>\n"
-    (out / "index.html").write_text(render("blog.html", nav=topbar("blog", "../"), posts=listing), encoding="utf-8")
+    listing = ('      <section class="papers">\n' + "".join(post_card(p) for p in posts) + "      </section>\n") if posts else ""
+    empty = "" if posts else "        <p>Coming soon!</p>\n"
+    (out / "index.html").write_text(
+        render("blog.html", nav=topbar("blog", "../"), empty=empty, posts=listing), encoding="utf-8")
 
     # images and other files saved next to posts
     for f in (CONTENT / "blog").iterdir():

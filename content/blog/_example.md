@@ -1,9 +1,10 @@
 ---
 title: Notes on Flow Matching for Protein Backbones
 date: 2026-12-10
+image: images/placeholder.svg
 ---
 
-*How to use this file: names that start with `_` are drafts and aren't published. Copy this file and rename it without the `_`. The file name becomes the URL, so `flow-matching.md` goes to `eddykang.com/blog/flow-matching`. Then change the title and date above (the date is always written as YYYY-MM-DD). Everything below is a made-up sample post that shows what each kind of formatting looks like.*
+*How to use this file: names that start with `_` are drafts and aren't published. Copy this file and rename it without the `_`. The file name becomes the URL, so `flow-matching.md` goes to `eddykang.com/blog/flow-matching`. Then change the title and date above (the date is always written as YYYY-MM-DD). The `image:` line is optional: save the picture next to the post in `content/blog/` and write just its file name (`image: flow-matching.png`), or point to one in the site's `images/` folder (`image: images/nrfm.webp`). It's shown beside the post in the blog list and when the link is shared. Leave the line out to use a plain gray placeholder. Everything below is a made-up sample post that shows what each kind of formatting looks like.*
 
 This is a **synthetic sample post** to preview how blog posts render. None of it is real research.
 
