@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- eddyblog.csl: how the website prints citations and References for blog posts.
+     It matches the PDF (natbib with unsrtnat): [1] in the text, and entries numbered in
+     the order they're first cited, e.g.
+     [1] Jonathan Ho, Ajay Jain, and Pieter Abbeel. Denoising diffusion probabilistic
+         models. In Advances in Neural Information Processing Systems (NeurIPS), 2020. URL ... -->
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" demote-non-dropping-particle="sort-only">
+  <info>
+    <title>eddykang.com blog (numbered)</title>
+    <id>eddyblog-numeric</id>
+    <updated>2026-12-14T00:00:00+00:00</updated>
+  </info>
+  <macro name="authors">
+    <names variable="author">
+      <name and="text" delimiter=", " delimiter-precedes-last="contextual" initialize="false"/>
+    </names>
+  </macro>
+  <macro name="venue">
+    <choose>
+      <if type="paper-conference chapter" match="any">
+        <group delimiter=" ">
+          <text term="in" text-case="capitalize-first"/>
+          <text variable="container-title" font-style="italic" text-case="title"/>
+        </group>
+      </if>
+      <else>
+        <text variable="container-title" font-style="italic" text-case="title"/>
+      </else>
+    </choose>
+  </macro>
+  <citation collapse="citation-number">
+    <sort>
+      <key variable="citation-number"/>
+    </sort>
+    <layout prefix="[" suffix="]" delimiter=", ">
+      <text variable="citation-number"/>
+    </layout>
+  </citation>
+  <!-- \citet{key}: the authors' names, then the number, e.g. "Ho et al. [1]" -->
+  <intext>
+    <layout delimiter=", ">
+      <group delimiter=" ">
+        <names variable="author">
+          <name form="short" and="text" et-al-min="3" et-al-use-first="1"/>
+        </names>
+        <text variable="citation-number" prefix="[" suffix="]"/>
+      </group>
+    </layout>
+  </intext>
+  <bibliography second-field-align="flush" entry-spacing="0">
+    <layout>
+      <text variable="citation-number" prefix="[" suffix="]"/>
+      <group delimiter=". " suffix=".">
+        <text macro="authors"/>
+        <text variable="title"/>
+        <group delimiter=", ">
+          <text macro="venue"/>
+          <date variable="issued">
+            <date-part name="year"/>
+          </date>
+        </group>
+        <text variable="URL" prefix="URL "/>
+      </group>
+    </layout>
+  </bibliography>
+</style>

@@ -69,8 +69,10 @@
 \RequirePackage{xcolor}
 \definecolor{ebaccent}{HTML}{1772D0}  % the site's link blue
 \RequirePackage[colorlinks=true, linkcolor=ebaccent, urlcolor=ebaccent, citecolor=ebaccent]{hyperref}
-\RequirePackage[round]{natbib}  % \citep{key} gives (Ho et al., 2020); \citet{key} gives Ho et al. (2020)
-\bibliographystyle{plainnat}
+% Numbered references, in the order they're first cited: \citep{key} gives [1],
+% \citet{key} gives Ho et al. [1]. The website uses eddyblog.csl to print the same.
+\RequirePackage[numbers, square, sort&compress]{natbib}
+\bibliographystyle{unsrtnat}
 \RequirePackage{graphicx, booktabs}
 \RequirePackage[font=small, labelfont=bf]{caption}
 \RequirePackage{listings}

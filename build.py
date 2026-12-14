@@ -422,6 +422,30 @@ def resolve_refs(page, labels):
     return re.sub(r'<a href="#[^"]*" data-reference-type="(\w+)" data-reference="([^"]+)">[^<]*</a>', ref, page)
 
 
+def bib_authors(bib_text):
+    """Surnames for \\citet, by key, from refs.bib: "Ho", "Ho and Jain" or "Ho et al." (as natbib prints them)."""
+    names = {}
+    for entry in re.split(r"\n(?=@)", bib_text):
+        key = re.match(r"\s*@\w+\s*\{\s*([^,\s]+)\s*,", entry)
+        author = re.search(r"\bauthor\s*=\s*\{(.*?)\}\s*,?\s*\n", entry, re.S)
+        if not key or not author:
+            continue
+        people = [a.strip() for a in re.split(r"\s+and\s+", " ".join(author.group(1).split()))]
+        last = [(a.split(",")[0] if "," in a else a.split()[-1]).strip("{} ") for a in people]
+        names[key.group(1)] = (last[0] if len(last) == 1 else f"{last[0]} and {last[1]}" if len(last) == 2
+                               else f"{last[0]} et al.")
+    return names
+
+
+def expand_citet(source, names):
+    """With numbered references Pandoc prints \\citet{key} as a bare [1], where natbib prints
+    "Ho et al. [1]". Rewrite each \\citet as the authors' surnames plus \\citep, so the web page matches."""
+    def one(m):
+        opts, keys = m.group(1) or "", [k.strip() for k in m.group(2).split(",")]
+        return ", ".join(f"{names.get(k, k)}~\\citep{opts}{{{k}}}" for k in keys)
+    return re.sub(r"\\citet(\[[^\]]*\])?\{([^}]*)\}", one, source)
+
+
 def parse_post(folder, template_file):
     path = folder / "main.tex"
     tex = tex_without_comments(read(path))
@@ -429,10 +453,12 @@ def parse_post(folder, template_file):
         fail(f"{folder.name}/main.tex needs \\title{{...}} and \\date{{YYYY-MM-DD}} (see content/blog/_example)")
     # Pandoc can't find \input{macros} by itself, so paste macros.tex in where the post loads it.
     source = re.sub(r"\\input\{macros(\.tex)?\}", lambda m: read(CONTENT / "blog" / "macros.tex"), read(path))
+    source = expand_citet(source, bib_authors(read(CONTENT / "blog" / "refs.bib")))
     result = subprocess.run(
         [pandoc(), "--from=latex", f"--resource-path=.{os.pathsep}..", "--to=html5", "--math-method=mathjax", "--citeproc",
          "--shift-heading-level-by=1", "--wrap=none", f"--template={template_file}",
-         "--metadata=reference-section-title:References", "--metadata=link-citations:true"],
+         "--metadata=reference-section-title:References", "--metadata=link-citations:true",
+         f"--csl={CONTENT / 'blog' / 'eddyblog.csl'}"],  # numbered [1] citations, as in the PDF
         input=source, cwd=folder, capture_output=True, text=True, encoding="utf-8",
     )
     if result.returncode != 0:

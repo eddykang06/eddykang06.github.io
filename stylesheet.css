@@ -349,11 +349,19 @@ h2 {
   color: #444444;
 }
 
-/* References: one entry per paragraph with a hanging indent. */
+/* References: numbered as in LaTeX, with the [1] in its own column and the entry beside it. */
 .post-body .references .csl-entry {
+  display: flex;
   margin-bottom: 8px;
-  padding-left: 2em;
-  text-indent: -2em;
+}
+
+.post-body .references .csl-left-margin {
+  flex: 0 0 2.4em;
+}
+
+.post-body .references .csl-right-inline {
+  flex: 1;
+  min-width: 0;
 }
 
 .post-body .footnotes {
