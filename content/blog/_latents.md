@@ -14,53 +14,16 @@ Modern, large-scale diffusion models are typically run in latent space. (For ima
 
 The motivation is simple: images are pretty big, and training diffusion models is pretty expensive. So, if we running diffusion on a latents saves cost and typically seems to do pretty well. But the problem here is that we've split the pipeline into two steps that don't communicate. In other words, why would latents trained purely for reconstruction be well-suited for diffusion? Further, why would samples that look good in latent space also look good when decoded?
 
-## The reconstruction-generalization tradeoff
+## The reconstruction-generation tradeoff
 
-There's two for
+So, assuming that we *do* want to run diffusion on latents (pixel-space alternatives have also shown success!) there's, competing two forces at play here. 
 
-Diffusion models learn to reverse a noising process. Flow matching instead learns a *velocity field* that carries noise to data along simple paths. With the linear path $x_t = (1 - t)\,x_0 + t\,x_1$, the target velocity is just $u_t = x_1 - x_0$.
+**Reconstruction.** Ideally we want our latents to contain meaningful "stuff" about the original images! That might be semantic information, or geometric structure, or some other amorphous quality. But in the end, the point is that we need to be able to map back from latents to images with as little information loss as possible. That's role of reconstruction here. 
 
-The training objective is a plain regression:
+**Generation.** 
 
-$$
-\mathcal{L}(\theta) = \mathbb{E}_{t \sim \mathcal{U}[0,1],\; x_0, x_1}\left[\lVert v_\theta(x_t, t) - (x_1 - x_0) \rVert^2\right].
-$$
+So, the question now is: 
 
-At sampling time, integrate the ODE $\frac{dx_t}{dt} = v_\theta(x_t, t)$ from $t = 0$ to $t = 1$.
+*How do we obtain latents that are both diffusable and meaningful?* 
 
-## What I tried
-
-1. Train on backbone frames from a small structure set.
-2. Compare Euler and midpoint integration.
-3. Measure designability at 10, 50 and 100 steps.
-
-Some quick observations:
-
-- Fewer steps hurt less than expected.
-- Midpoint integration was worth its extra cost below 20 steps.
-- The model sometimes produced *knotted* loops, which is a known failure mode.
-
-### Results
-
-| Steps | Integrator | Designability |
-|------:|:-----------|--------------:|
-| 10    | Euler      | 0.41          |
-| 10    | Midpoint   | 0.58          |
-| 50    | Euler      | 0.66          |
-| 100   | Euler      | 0.69          |
-
-### Code
-
-```python
-def sample(model, x0, steps=50):
-    dt = 1.0 / steps
-    x = x0
-    for i in range(steps):
-        t = i * dt
-        x = x + dt * model(x, t)
-    return x
-```
-
-> Flow matching makes the training loss boring, which is exactly what you want.
-
-Inline code like `torch.compile` and [links](https://example.com) work too.
+My goal here is to explore and 
