@@ -38,11 +38,17 @@ Ideally we want our latents to contain meaningful ``stuff'' about the original i
 
 That's the role of reconstruction here.
 
+
+What type of latents are maximally informative?
+
 \subsection{Generation}
 
 So, the question now is:
 
 \emph{How do we obtain latents that are both diffusable~\citep{skorokhodov2025diffusability} and meaningful?}
+
+
+What type of latents are \emph{diffusability}.
 
 \section{Direct regularization}
 
@@ -51,9 +57,19 @@ The simplest idea here is to directly impose regularization on the latents by
 
 \subsection{Standard VAEs}
 
+Standard VAEs do in fact already impose regularization on latents. Given data $x$ and latent $z$, a VAE minimizes the following loss:
+\begin{align*}
+    \mathcal{L}(\theta, \phi) =\E_x\norm{\log p_\theta(x|z) - \KL(q_\phi (z|x) || p_\theta (z|x)}^2
+\end{align*}
+
+The second term here encourages the latent encoding to resemble an arbitrary prior $p_\theta(x|z)$, which in practice is often chosen as $\N(0,I_d)$. 
+
+
 Standard VAEs seek to encodeactually do regularize latents via the ELBO:
 
-\[\mathcal{L}(\theta) = \mathbb{E}|| \hat{x} - x||^2 + \text{KL}(\varphi||\mathcal{N}(0, I_d))\]
+\begin{align*}
+    \mathcal{L}(\theta) = \mathbb{E}|| \hat{x} - x||^2 + \KL(\varphi||\mathcal{N}(0, I_d))
+\end{align*}
 
 \subsection{Targeting spectral structure}
 
