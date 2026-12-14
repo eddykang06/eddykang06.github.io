@@ -454,6 +454,10 @@ def parse_post(folder, template_file):
     # Pandoc can't find \input{macros} by itself, so paste macros.tex in where the post loads it.
     source = re.sub(r"\\input\{macros(\.tex)?\}", lambda m: read(CONTENT / "blog" / "macros.tex"), read(path))
     source = expand_citet(source, bib_authors(read(CONTENT / "blog" / "refs.bib")))
+    # LaTeX numbers \nocite{a, b} entries in the order listed, where the \nocite is; Pandoc would
+    # number them in refs.bib order. Cite them there instead, inside markers that are removed below.
+    source = re.sub(r"\\nocite\{([^}*]*)\}", lambda m: "NOCITESTART " + " ".join(
+        f"\\citep{{{k.strip()}}}" for k in m.group(1).split(",") if k.strip()) + " NOCITEEND", source)
     result = subprocess.run(
         [pandoc(), "--from=latex", f"--resource-path=.{os.pathsep}..", "--to=html5", "--math-method=mathjax", "--citeproc",
          "--shift-heading-level-by=1", "--wrap=none", f"--template={template_file}",
@@ -465,6 +469,7 @@ def parse_post(folder, template_file):
         fail(f"Pandoc couldn't read {folder.name}/main.tex:\n{result.stderr}")
     title, _, rest = result.stdout.partition("<!--DATE-->")
     date_text, _, body = rest.partition("<!--BODY-->")
+    body = re.sub(r"(<p>)?NOCITESTART.*?NOCITEEND(</p>)?", "", body, flags=re.S)
     try:
         date = datetime.date.fromisoformat(date_text.strip())
     except ValueError:

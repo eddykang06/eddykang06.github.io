@@ -9,7 +9,7 @@
 \maketitle
 
 
-Modern, large-scale diffusion models are typically run in latent space. The setup is usually something like this.
+Modern, large-scale diffusion models~\citep{ho2020ddpm} are typically run in latent space. The setup is usually something like this.
 
 \begin{enumerate}
 \item Tokenize your image data using a frozen encoder from a pre-trained VAE.
@@ -35,7 +35,7 @@ That's the role of reconstruction here.
 
 So, the question now is:
 
-\emph{How do we obtain latents that are both diffusable and meaningful?}
+\emph{How do we obtain latents that are both diffusable~\citep{skorokhodov2025diffusability} and meaningful?}
 
 \section{Direct regularization}
 
@@ -52,7 +52,7 @@ Standard VAEs actually do regularize latents via the ELBO:
 
 \subsection{Imposing a diffusion prior}
 
-Includes Unified Latents
+Includes Unified Latents~\citep{heek2026unified}.
 
 \section{Training tokenizers and diffusers together}
 
@@ -62,6 +62,7 @@ Includes Unified Latents
 
 \subsection{REPA}
 
-\nocite{heek2026unified, ho2020ddpm, skorokhodov2025diffusability, yu2025repa}
+REPA~\citep{yu2025repa}.
+
 \bibliography{refs}
 \end{document}
