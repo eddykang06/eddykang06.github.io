@@ -207,6 +207,13 @@ h2 {
 }
 
 /* Section headings inside blog posts, kept smaller than the 22px post title. */
+.post-title,
+.post-body h2,
+.post-body h3,
+.post-body h4 {
+  font-weight: 700;
+}
+
 .post-body h2 {
   margin: 28px 0 8px;
   font-size: calc(18px * var(--text-scale));
@@ -214,13 +221,11 @@ h2 {
 
 .post-body h3 {
   margin: 22px 0 6px;
-  font-weight: 600;
   font-size: calc(15px * var(--text-scale));
 }
 
 .post-body h4 {
   margin: 18px 0 6px;
-  font-weight: 600;
   font-size: calc(14px * var(--text-scale));
 }
 
