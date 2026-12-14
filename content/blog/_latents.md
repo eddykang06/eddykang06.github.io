@@ -50,13 +50,18 @@ General layout:
 Standard VAEs actually do regularize latents via the ELBO:
 
 $$
-\mathcal{L}(\theta) = \mathbb{E}\no
+\mathcal{L}(\theta) = \mathbb{E}|| \hat{x} - x||^2 + \text{KL}(\varphi||\mathcal{N}(0, I_d))
 $$
-### Latent spectral structure
+### Targeting spectral structure
+
+
+
+### Imposing a diffusion prior
+
+Includes Unified Latents
 
 ## Training tokenizers and diffusers together
 
-### Unified Latents
 ## Aligning latents
 
 ### REPA
