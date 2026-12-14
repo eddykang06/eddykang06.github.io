@@ -2599,10 +2599,10 @@
   {
    "id": "el55",
    "type": "rectangle",
-   "x": 166,
-   "y": 246,
-   "width": 60,
-   "height": 48,
+   "x": 165,
+   "y": 238,
+   "width": 108,
+   "height": 64,
    "angle": 0,
    "strokeColor": "#1e1e1e",
    "backgroundColor": "#ffec99",
@@ -2631,10 +2631,10 @@
   {
    "id": "el56",
    "type": "text",
-   "x": 187.2,
-   "y": 260.0,
-   "width": 17.6,
-   "height": 20.0,
+   "x": 176.9,
+   "y": 248.8,
+   "width": 84.2,
+   "height": 42.5,
    "angle": 0,
    "strokeColor": "#1e1e1e",
    "backgroundColor": "transparent",
@@ -2654,9 +2654,9 @@
    "updated": 1,
    "link": null,
    "locked": false,
-   "text": "DM",
-   "originalText": "DM",
-   "fontSize": 16,
+   "text": "diffusion\nmodel",
+   "originalText": "diffusion\nmodel",
+   "fontSize": 17,
    "fontFamily": 5,
    "textAlign": "center",
    "verticalAlign": "middle",
@@ -2667,9 +2667,9 @@
   {
    "id": "el57",
    "type": "arrow",
-   "x": 232,
+   "x": 279,
    "y": 270,
-   "width": 46,
+   "width": 30,
    "height": 0,
    "angle": 0,
    "strokeColor": "#1e1e1e",
@@ -2696,7 +2696,7 @@
      0
     ],
     [
-     46,
+     30,
      0
     ]
    ],
@@ -2709,7 +2709,7 @@
   {
    "id": "el58",
    "type": "rectangle",
-   "x": 284,
+   "x": 315,
    "y": 247.5,
    "width": 15,
    "height": 15,
@@ -2722,7 +2722,7 @@
    "roughness": 1,
    "opacity": 100,
    "groupIds": [
-    "grid284_247.5"
+    "grid315_247.5"
    ],
    "frameId": null,
    "roundness": null,
@@ -2738,7 +2738,7 @@
   {
    "id": "el59",
    "type": "rectangle",
-   "x": 299,
+   "x": 330,
    "y": 247.5,
    "width": 15,
    "height": 15,
@@ -2751,7 +2751,7 @@
    "roughness": 1,
    "opacity": 100,
    "groupIds": [
-    "grid284_247.5"
+    "grid315_247.5"
    ],
    "frameId": null,
    "roundness": null,
@@ -2767,7 +2767,7 @@
   {
    "id": "el60",
    "type": "rectangle",
-   "x": 314,
+   "x": 345,
    "y": 247.5,
    "width": 15,
    "height": 15,
@@ -2780,7 +2780,7 @@
    "roughness": 1,
    "opacity": 100,
    "groupIds": [
-    "grid284_247.5"
+    "grid315_247.5"
    ],
    "frameId": null,
    "roundness": null,
@@ -2796,7 +2796,7 @@
   {
    "id": "el61",
    "type": "rectangle",
-   "x": 284,
+   "x": 315,
    "y": 262.5,
    "width": 15,
    "height": 15,
@@ -2809,7 +2809,7 @@
    "roughness": 1,
    "opacity": 100,
    "groupIds": [
-    "grid284_247.5"
+    "grid315_247.5"
    ],
    "frameId": null,
    "roundness": null,
@@ -2825,7 +2825,7 @@
   {
    "id": "el62",
    "type": "rectangle",
-   "x": 299,
+   "x": 330,
    "y": 262.5,
    "width": 15,
    "height": 15,
@@ -2838,7 +2838,7 @@
    "roughness": 1,
    "opacity": 100,
    "groupIds": [
-    "grid284_247.5"
+    "grid315_247.5"
    ],
    "frameId": null,
    "roundness": null,
@@ -2854,7 +2854,7 @@
   {
    "id": "el63",
    "type": "rectangle",
-   "x": 314,
+   "x": 345,
    "y": 262.5,
    "width": 15,
    "height": 15,
@@ -2867,7 +2867,7 @@
    "roughness": 1,
    "opacity": 100,
    "groupIds": [
-    "grid284_247.5"
+    "grid315_247.5"
    ],
    "frameId": null,
    "roundness": null,
@@ -2883,7 +2883,7 @@
   {
    "id": "el64",
    "type": "rectangle",
-   "x": 284,
+   "x": 315,
    "y": 277.5,
    "width": 15,
    "height": 15,
@@ -2896,7 +2896,7 @@
    "roughness": 1,
    "opacity": 100,
    "groupIds": [
-    "grid284_247.5"
+    "grid315_247.5"
    ],
    "frameId": null,
    "roundness": null,
@@ -2912,7 +2912,7 @@
   {
    "id": "el65",
    "type": "rectangle",
-   "x": 299,
+   "x": 330,
    "y": 277.5,
    "width": 15,
    "height": 15,
@@ -2925,7 +2925,7 @@
    "roughness": 1,
    "opacity": 100,
    "groupIds": [
-    "grid284_247.5"
+    "grid315_247.5"
    ],
    "frameId": null,
    "roundness": null,
@@ -2941,7 +2941,7 @@
   {
    "id": "el66",
    "type": "rectangle",
-   "x": 314,
+   "x": 345,
    "y": 277.5,
    "width": 15,
    "height": 15,
@@ -2954,7 +2954,7 @@
    "roughness": 1,
    "opacity": 100,
    "groupIds": [
-    "grid284_247.5"
+    "grid315_247.5"
    ],
    "frameId": null,
    "roundness": null,
@@ -2970,7 +2970,7 @@
   {
    "id": "el67",
    "type": "text",
-   "x": 301.3,
+   "x": 332.3,
    "y": 296.1,
    "width": 10.5,
    "height": 23.8,
@@ -3006,7 +3006,7 @@
   {
    "id": "el68",
    "type": "freedraw",
-   "x": 302.5,
+   "x": 333.5,
    "y": 300.0,
    "width": 8.0,
    "height": 4.0,
@@ -3108,9 +3108,9 @@
   {
    "id": "el69",
    "type": "arrow",
-   "x": 337,
+   "x": 366,
    "y": 270,
-   "width": 40,
+   "width": 30,
    "height": 0,
    "angle": 0,
    "strokeColor": "#1e1e1e",
@@ -3137,7 +3137,7 @@
      0
     ],
     [
-     40,
+     30,
      0
     ]
    ],
@@ -3150,7 +3150,7 @@
   {
    "id": "el70",
    "type": "line",
-   "x": 381,
+   "x": 400,
    "y": 250.0,
    "width": 48,
    "height": 76.0,
@@ -3205,7 +3205,7 @@
   {
    "id": "el71",
    "type": "text",
-   "x": 399.5,
+   "x": 418.5,
    "y": 257.5,
    "width": 11.0,
    "height": 25.0,
@@ -3241,9 +3241,9 @@
   {
    "id": "el72",
    "type": "arrow",
-   "x": 435,
+   "x": 454,
    "y": 270,
-   "width": 40,
+   "width": 30,
    "height": 0,
    "angle": 0,
    "strokeColor": "#1e1e1e",
@@ -3270,7 +3270,7 @@
      0
     ],
     [
-     40,
+     30,
      0
     ]
    ],
@@ -3283,7 +3283,7 @@
   {
    "id": "el73",
    "type": "rectangle",
-   "x": 481,
+   "x": 490,
    "y": 234,
    "width": 72,
    "height": 72,
@@ -3296,7 +3296,7 @@
    "roughness": 1,
    "opacity": 100,
    "groupIds": [
-    "img481"
+    "img490"
    ],
    "frameId": null,
    "roundness": null,
@@ -3312,7 +3312,7 @@
   {
    "id": "el74",
    "type": "line",
-   "x": 485,
+   "x": 494,
    "y": 302,
    "width": 64,
    "height": 35.6,
@@ -3325,7 +3325,7 @@
    "roughness": 1,
    "opacity": 100,
    "groupIds": [
-    "img481"
+    "img490"
    ],
    "frameId": null,
    "roundness": null,
@@ -3373,7 +3373,7 @@
   {
    "id": "el75",
    "type": "ellipse",
-   "x": 525.6,
+   "x": 534.6,
    "y": 246.2,
    "width": 14.4,
    "height": 14.4,
@@ -3386,7 +3386,7 @@
    "roughness": 1,
    "opacity": 100,
    "groupIds": [
-    "img481"
+    "img490"
    ],
    "frameId": null,
    "roundness": null,
@@ -3402,7 +3402,7 @@
   {
    "id": "el76",
    "type": "text",
-   "x": 511.8,
+   "x": 520.8,
    "y": 314.1,
    "width": 10.5,
    "height": 23.8,
@@ -3438,7 +3438,7 @@
   {
    "id": "el77",
    "type": "freedraw",
-   "x": 513.0,
+   "x": 522.0,
    "y": 318.0,
    "width": 8.0,
    "height": 4.0,
