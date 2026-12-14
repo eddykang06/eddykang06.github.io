@@ -22,6 +22,7 @@
 % sans-serif font, which LaTeX can't load, so this is the closest match.
 % Math stays in Computer Modern, which is what KaTeX draws on the site.
 \RequirePackage[T1]{fontenc}
+\RequirePackage{lmodern}  % scalable Computer Modern, for math at 11.55pt
 \RequirePackage{tgheros}
 \renewcommand{\familydefault}{\sfdefault}
 \RequirePackage{amsmath, amssymb, amsthm, mathtools, bm}
