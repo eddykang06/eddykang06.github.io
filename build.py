@@ -103,7 +103,6 @@ def link_row(links, indent="            "):
 
 
 # Links leave off ".html": GitHub Pages serves research.html at /research.
-# The research tab is dropped while content/home.md has no "# Research" section (see build_home).
 NAV = [("research", "research"), ("projects", "projects"), ("resume", "resume"), ("blog", "blog/")]
 
 
@@ -161,8 +160,8 @@ def cards(text):
             "        </div>\n"
             '        <div class="paper-info">\n'
             f'          <span class="papertitle">{inline(title)}</span>\n'
-            + (f'          <div class="paper-authors">{inline(authors)}</div>\n' if authors else "")
-            + f'          <div class="paper-venue">{venue_html}</div>\n'
+            f'          <div class="paper-authors">{inline(authors)}</div>\n'
+            f'          <div class="paper-venue">{venue_html}</div>\n'
         )
         found = re.findall(r"\[([^\]]+)\]\(([^)]+)\)", f.get("links", ""))
         anchors = [f'<a href="{html.escape(u)}">{html.escape(n)}</a>' for n, u in found]
@@ -186,9 +185,7 @@ def cards(text):
 def build_home():
     text = strip_comments(read(CONTENT / "home.md"))
     home = sections(text, "# ")
-    if "Research" not in home:  # research page is optional: no section, no page and no tab
-        NAV[:] = [t for t in NAV if t[0] != "research"]
-    for name in ["Bio", "Links", "Projects"]:
+    for name in ["Bio", "Links", "Research", "Projects"]:
         if name not in home:
             fail(f'content/home.md is missing the "# {name}" heading')
     # optional news list, headed "# Updates" or "# Recent News"; the page shows whichever is used
@@ -221,8 +218,7 @@ def build_home():
     )
     (OUT / "index.html").write_text(page, encoding="utf-8")
 
-    if "Research" in home:
-        build_research(home)
+    build_research(home)
     build_projects(home)
 
 
