@@ -28,7 +28,7 @@ I’m interested in the foundations of diffusion and flow-based generative model
 ## Noise-Robust Flow Maps
 - Authors: Eddy Kang*, Joanna Kondylis*, Ruben Valenzuela*, Puyuan Ye*
 - Venue: Final Project for CS 2243: Algorithms for Data Science, 2026
-- Links: [project page](https://eddykang.com/noise-robust-flowmaps/), [code](https://github.com/eddykang06/noise-robust-flowmaps)
+- Links: [paper](images/noise-robust-flowmaps.pdf), [project page](https://eddykang.com/noise-robust-flowmaps/), [code](https://github.com/eddykang06/noise-robust-flowmaps)
 - TLDR: A novel framework for few-step generation from corrupted training data.
 - Abstract: Scientific data often consist of noisy measurements, while training a flow map assumes access to clean training data. We provide a simple, self-contained, distillation-free recipe for training flow maps from scratch on a mix of clean and noisy data. For Gaussian noise of known level, a noisy sample already lies on the interpolant path, and adding only the missing noise yields an unbiased estimate of the velocity. This estimate replaces the clean target in any flow map loss whose target is affine in the conditional velocity, including MeanFlow, self-distillation, and continuous-time consistency models. When the noise level is unknown, it can be estimated from the clean subset. On CIFAR-10 with 10% clean images and the rest noised at σ = 0.5, our method improves one-step FID from 8.46 (clean subset only) to 5.92, closing 63% of the gap to training on fully clean data. On fluorescence microscopy with real camera noise, it lowers the one-step Fréchet distance on features of a microscopy foundation model from 6.18 to 4.55.
 - Image: images/nrfm.webp
