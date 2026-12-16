@@ -455,8 +455,8 @@ h2 {
 .abstract-box {
   display: grid;
   grid-template-rows: 0fr;
-  /* Closing: a slightly quicker, even ease-in-out, so it tucks away without lingering. */
-  transition: grid-template-rows 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  /* Closing: the same slow, gentle ease-in-out as opening. */
+  transition: grid-template-rows 0.65s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .abstract-box.open {
@@ -471,12 +471,12 @@ h2 {
 }
 
 /* The fade and slide run on the compositor (opacity/transform), so they stay smooth
-   while the box's height animates. Closing fades out first, then the box folds up;
-   opening lets the box start growing before the text fades in. */
+   while the box's height animates. Opening lets the box start growing before the text
+   fades in; closing fades the text out at the same unhurried pace as the box folds up. */
 .abstract-box .abstract-panel {
   opacity: 0;
   transform: translateY(-4px);
-  transition: opacity 0.28s ease, transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: opacity 0.5s ease, transform 0.65s cubic-bezier(0.4, 0, 0.2, 1);
   will-change: opacity, transform;
 }
 
@@ -486,8 +486,11 @@ h2 {
   transition: opacity 0.5s ease 0.12s, transform 0.65s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
+/* Reduced motion: keep the gentle open/close, drop only the slide. (Disabling the
+   transitions outright made closing instant while opening still animated, since the
+   .open rules are more specific than this one.) */
 @media (prefers-reduced-motion: reduce) {
-  .abstract-box, .abstract-box .abstract-panel { transition: none; }
+  .abstract-box .abstract-panel { transform: none; }
 }
 
 .abstract-panel {
