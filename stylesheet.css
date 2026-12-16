@@ -455,12 +455,14 @@ h2 {
 .abstract-box {
   display: grid;
   grid-template-rows: 0fr;
-  /* Ease-out: fast start, long soft landing, so the click feels instant. */
-  transition: grid-template-rows 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+  /* Closing: a slightly quicker, even ease-in-out, so it tucks away without lingering. */
+  transition: grid-template-rows 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .abstract-box.open {
   grid-template-rows: 1fr;
+  /* Opening: slow, gentle ease-in-out; no snap at the start, soft landing at the end. */
+  transition: grid-template-rows 0.65s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .abstract-clip {
@@ -469,18 +471,19 @@ h2 {
 }
 
 /* The fade and slide run on the compositor (opacity/transform), so they stay smooth
-   while the box's height animates. Closing fades out quicker than it opens. */
+   while the box's height animates. Closing fades out first, then the box folds up;
+   opening lets the box start growing before the text fades in. */
 .abstract-box .abstract-panel {
   opacity: 0;
-  transform: translateY(-6px);
-  transition: opacity 0.18s ease-out, transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateY(-4px);
+  transition: opacity 0.28s ease, transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
   will-change: opacity, transform;
 }
 
 .abstract-box.open .abstract-panel {
   opacity: 1;
   transform: none;
-  transition: opacity 0.3s ease-out 0.04s, transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.5s ease 0.12s, transform 0.65s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 @media (prefers-reduced-motion: reduce) {
