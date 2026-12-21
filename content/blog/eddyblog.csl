@@ -55,6 +55,8 @@
         <text variable="title"/>
         <group delimiter=", ">
           <text macro="venue"/>
+          <!-- publisher: also where Pandoc puts BibTeX's howpublished, e.g. "Blog post" -->
+          <text variable="publisher"/>
           <date variable="issued">
             <date-part name="year"/>
           </date>
