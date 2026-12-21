@@ -17,12 +17,6 @@ Modern, large-scale diffusion models~\citep{ho2020ddpm} are typically run in lat
 \item Sample from the diffusion model, then pass these samples through the frozen decoder.
 \end{enumerate}
 
-\begin{figure}[h]
-  \centering
-  \includegraphics[width=0.65\linewidth]{pipeline.png}
-  \caption{The encoder and decoder stay frozen. }
-  \label{fig:pipeline}
-\end{figure}
 
 \emph{Voila!} Latent diffusion! Image generation! The motivation is straight-forward: images are pretty big, and training diffusion models is pretty expensive. So, running diffusion on latents saves cost and typically seems to do pretty well. But the problem here is that we've split the pipeline into two steps that don't communicate. In other words, why would latents trained purely for reconstruction be well-suited for diffusion? Further, why would samples that look good in latent space also look good when decoded?
 
@@ -52,36 +46,53 @@ What type of latents are \emph{diffusability}.
 
 \section{Direct regularization}
 
-The simplest idea here is to directly impose regularization on the latents by 
+The simplest idea here is to keep the two-stage pipeline, but impose a regularization objective during the "latent-learning" stage. In other words, given that we have qualities which we know make latents more diffusable, we force the learned latent representations to contain these qualities.
 
 
 \subsection{Standard VAEs}
 
-Standard VAEs do in fact already impose regularization on latents. Given data $x$ and latent $z$, a VAE minimizes the following loss:
+Standard VAEs do in fact already impose regularization on latents. Given data $x$ and latent $z$, a typical VAE minimizes the following loss:
 \begin{align*}
-    \mathcal{L}(\theta, \phi) =\E_x\norm{\log p_\theta(x|z) - \KL(q_\phi (z|x) || p_\theta (z|x)}^2
+    \mathcal{L}_{\operatorname{VAE}}(\theta, \phi) =\E_x\left[-\log p_\theta(x|z)\right] + \KL(q_\phi (z|x) || p_\theta (z|x)
 \end{align*}
 
 The second term here encourages the latent encoding to resemble an arbitrary prior $p_\theta(x|z)$, which in practice is often chosen as $\N(0,I_d)$. 
 
 
-Standard VAEs seek to encodeactually do regularize latents via the ELBO:
-
-\begin{align*}
-    \mathcal{L}(\theta) = \mathbb{E}|| \hat{x} - x||^2 + \KL(\varphi||\mathcal{N}(0, I_d))
-\end{align*}
-
 \subsection{Targeting spectral structure}
 
-Diffusion is spectral autoregression~\citep{dieleman2024spectral}.
+It is well-established that diffusion models operate autoregressively in frequency space \citep{dieleman2024spectral}. In other words, the inductive bias of diffusion is that more and more high frequency components are destroyed as the forward process proceeds. As a consequence, diffusion models generate 
+
+\citep{skorokhodov2025diffusability}
+
 
 \subsection{Imposing a diffusion prior}
+
+If we want latents that are good for diffusion, another reasonable approach is to simply impose a diffusion  prior. This is what  Unified Latents~\citep{heek2026unified} does, introducing a 
+
+Another line of work co-trains a diffusion prior, regularizing latents with an objective that matches the deployment objective. This is achieved by modeling both the prior $p_\theta(x)$ and the decoder $p_\theta(x|z)$ using a diffusion model. The idea is that if we want latents 
+
 
 Includes Unified Latents~\citep{heek2026unified}.
 
 \section{Training tokenizers and diffusers together}
 
-\subsection{Latent collapse}
+Another natural approach is to construct an \emph{end-to-end} training scheme to learn latent representations and a diffusion model in one stage.
+
+\subsection{Representation collapse}
+
+Any training scheme which seeks to jointly train latent representations which are used for a prediction task runs in the issue of \emph{representation collapse}, where the encoder network learns to simply output trivial solutions. In the case of latent diffusion, training the autoencoder and the inner diffusion in one stage naturally results in an encoders that outputs constant values.
+
+This problem is of course not unique to diffusion, and it has been extensively studied in the self-supervised learning literature, from Barlow Twins to JEPA and its current variants. But 
+
+[Insert short experiment measuring latent collapse training end to end]
+
+\subsection{Weight sharing}
+
+
+\subsection{}
+
+
 
 \section{Representation alignment}
 
