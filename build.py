@@ -140,10 +140,11 @@ def hover(src):
     return f'            <div class="two">{inner}</div>\n'
 
 
-def cards(text):
-    """Render each `## Title` entry (with Authors/Venue/Links/... bullets) as a paper card."""
+def cards(text, marker="## "):
+    """Render each entry (a `marker` heading with Authors/Venue/Links/... bullets) as a paper card.
+    Projects use "### " entries, since they sit under `## Group` headings."""
     out = ""
-    for title, body in sections(text, "## ").items():
+    for title, body in sections(text, marker).items():
         f = labeled(bullets(body))
         names = [x.strip() for x in f.get("authors", "").split(",") if x.strip()]
         authors = ", ".join(author(a) for a in names)
@@ -255,9 +256,11 @@ def build_research(home):
 
 
 def build_projects(home):
-    content = (
-        '      <section class="section-header">\n        <h2>Projects</h2>\n      </section>\n\n'
-        f'      <section class="papers">\n{cards(home["Projects"])}      </section>\n\n'
+    """One heading and card list per `## Group` under `# Projects`, in the order they're written."""
+    content = "".join(
+        f'      <section class="section-header">\n        <h2>{inline(group)}</h2>\n      </section>\n\n'
+        f'      <section class="papers">\n{cards(body, "### ")}      </section>\n\n'
+        for group, body in sections(home["Projects"], "## ").items()
     )
     build_page("projects.html", "Projects", "Projects by Eddy Kang.", "projects", content)
 

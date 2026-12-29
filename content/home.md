@@ -47,21 +47,25 @@ I’m interested in the foundations of diffusion and flow-based generative model
 
 Here are some of my technical projects, as well as some tools I've built optimize my daily workflows for efficiency!
 
-## /eddy
+## Tools
+
+### /eddy
 - Links: [code](https://github.com/eddykang06/eddy)
 - Description: An agent skill that distills my public work into a reference for my research methods, tools, and writing style.
 
-## research-interns
+### research-interns
 - Links: [code](https://github.com/eddykang06/research-interns)
 - Description: A tmux-based, multi-agent pipeline for running research directions on Slurm clusters.
 - Image: images/research-interns.webp
 - Hover: images/research-interns.mp4
 
-## mini-gLM: A Minimal Genomic Language Model
+## ML
+
+### mini-gLM: A Minimal Genomic Language Model
 - Links: [code](https://github.com/eddykang06/mini-gLM)
 - Description: An encoder-only linear-attention language model pre-trained on the human genome.
 
-## Forecasting Drug-Related Emergency Department Visits
+### Forecasting Drug-Related Emergency Department Visits
 - Links: [code](https://github.com/eddykang06/staix26_seasthemoment), [challenge](https://statsupai.org/STAIX2026/challenge.html)
 - Description: A modular XGBoost predictor and feature engineering pipeline for forecasting emergency department visit rates from multimodal public health data.
 - Image: images/staix-mat-density.webp
