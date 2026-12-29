@@ -47,6 +47,10 @@ I’m interested in the foundations of diffusion and flow-based generative model
 
 Here are some of my technical projects, as well as some tools I've built optimize my daily workflows for efficiency!
 
+## /eddy
+- Links: [code](https://github.com/eddykang06/eddy)
+- Description: An agent skill that distills my public work into a reference for my research methods, tools, and writing style.
+
 ## research-interns
 - Links: [code](https://github.com/eddykang06/research-interns)
 - Description: A tmux-based, multi-agent pipeline for running research directions on Slurm clusters.
