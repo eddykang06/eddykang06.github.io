@@ -52,6 +52,8 @@ Here are some of my technical projects, as well as some tools I've built optimiz
 ### /eddy
 - Links: [code](https://github.com/eddykang06/eddy)
 - Description: An agent skill that distills my public work into a reference for my research methods, tools, and writing style.
+- Image: images/eddy.webp
+- Hover: images/eddy.mp4
 
 ### research-interns
 - Links: [code](https://github.com/eddykang06/research-interns)
