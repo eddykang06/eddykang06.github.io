@@ -47,6 +47,18 @@ I’m interested in the foundations of diffusion and flow-based generative model
 
 Here are some of my technical projects, as well as some tools I've built optimize my daily workflows for efficiency!
 
+## ML
+
+### mini-gLM: A Minimal Genomic Language Model
+- Links: [code](https://github.com/eddykang06/mini-gLM)
+- Description: An encoder-only linear-attention language model pre-trained on the human genome.
+
+### Forecasting Drug-Related Emergency Department Visits
+- Links: [code](https://github.com/eddykang06/staix26_seasthemoment), [challenge](https://statsupai.org/STAIX2026/challenge.html)
+- Description: A modular XGBoost predictor and feature engineering pipeline for forecasting emergency department visit rates from multimodal public health data.
+- Image: images/staix-mat-density.webp
+- Hover: images/staix-mat-density.mp4
+
 ## Tools
 
 ### /eddy
@@ -61,17 +73,9 @@ Here are some of my technical projects, as well as some tools I've built optimiz
 - Image: images/research-interns.webp
 - Hover: images/research-interns.mp4
 
-## ML
-
-### mini-gLM: A Minimal Genomic Language Model
-- Links: [code](https://github.com/eddykang06/mini-gLM)
-- Description: An encoder-only linear-attention language model pre-trained on the human genome.
-
-### Forecasting Drug-Related Emergency Department Visits
-- Links: [code](https://github.com/eddykang06/staix26_seasthemoment), [challenge](https://statsupai.org/STAIX2026/challenge.html)
-- Description: A modular XGBoost predictor and feature engineering pipeline for forecasting emergency department visit rates from multimodal public health data.
-- Image: images/staix-mat-density.webp
-- Hover: images/staix-mat-density.mp4
+### jot
+- Links: [code](https://github.com/eddykang06/jot), [app](https://jot.qd-964695.workers.dev)
+- Description: A capture app for random ideas and screenshots that sends one evening push with what is still open.
 
 <!-- Hidden for now: delete these comment marks to show Teaching on the research page again.
 # Teaching

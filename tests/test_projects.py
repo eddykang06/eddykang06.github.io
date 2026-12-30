@@ -20,11 +20,11 @@ class ProjectsPageTest(unittest.TestCase):
             [("https://github.com/eddykang06/eddy", "code")],
         )
 
-    def test_tools_section_comes_first_and_ml_holds_the_rest(self):
-        """The requested split: Tools (research-interns and /eddy) shown first, then ML with every other project."""
+    def test_ml_section_comes_first_and_tools_follow(self):
+        """The requested split: ML shown first, then Tools (research-interns, /eddy and jot)."""
         page = PAGE.read_text(encoding="utf-8")
         groups = re.findall(r"<h2>([^<]*)</h2>(.*?)(?=<h2>|</main>)", page, re.DOTALL)
         titles = {name: re.findall(r'<span class="papertitle">([^<]*)</span>', body) for name, body in groups}
-        self.assertEqual(list(titles), ["Tools", "ML"])
-        self.assertCountEqual(titles["Tools"], ["/eddy", "research-interns"])
+        self.assertEqual(list(titles), ["ML", "Tools"])
+        self.assertCountEqual(titles["Tools"], ["/eddy", "jot", "research-interns"])
         self.assertEqual(len(titles["Tools"]) + len(titles["ML"]), page.count('<span class="papertitle">'))
