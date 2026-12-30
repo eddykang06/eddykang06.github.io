@@ -77,7 +77,6 @@ Here are some of my technical projects, as well as some tools I've built optimiz
 - Links: [code](https://github.com/eddykang06/jot), [app](https://jot.qd-964695.workers.dev)
 - Description: A capture app for random ideas and screenshots that sends one evening push with what is still open.
 - Image: images/jot.webp
-- Hover: images/jot.mp4
 
 <!-- Hidden for now: delete these comment marks to show Teaching on the research page again.
 # Teaching
