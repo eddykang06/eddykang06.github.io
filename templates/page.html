@@ -21,12 +21,16 @@
 {{content}}    </main>
 
     <script>
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+      function play(video) { if (!reduce.matches) video.play().catch(function() {}); }
       document.querySelectorAll('.paper').forEach(function(card) {
         var thumb = card.querySelector('.one');
         if (!thumb) return;
         var video = thumb.querySelector('.two video');
+        // Rewind once the clip has faded out, so the next hover starts on the poster's frame.
+        if (video) video.parentElement.addEventListener('transitionend', function() { if (video.paused) video.currentTime = 0; });
         if (video && window.matchMedia('(hover: hover)').matches) {
-          card.addEventListener('mouseenter', function() { video.play().catch(function() {}); });
+          card.addEventListener('mouseenter', function() { play(video); });
           card.addEventListener('mouseleave', function() { video.pause(); });
         }
         var moved = false;
@@ -42,7 +46,7 @@
           });
           if (active) {
             card.classList.add('hover-active');
-            if (video) video.play().catch(function() {});
+            if (video) play(video);
           }
         }, {passive: true});
       });
