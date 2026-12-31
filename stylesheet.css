@@ -407,7 +407,7 @@ h2 {
 .misc-row {
   display: grid;
   grid-template-columns: 192px minmax(0, 1fr);
-  align-items: start;  /* an opening abstract grows the text column, never moves the picture */
+  align-items: center;
 }
 
 .paper.highlighted {
