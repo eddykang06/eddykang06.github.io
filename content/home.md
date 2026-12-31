@@ -52,6 +52,8 @@ Here are some of my technical projects, as well as some tools I've built optimiz
 ### mini-gLM: A Minimal Genomic Language Model
 - Links: [code](https://github.com/eddykang06/mini-gLM)
 - Description: An encoder-only linear-attention language model pre-trained on the human genome.
+- Image: images/mini-glm.webp
+- Hover: images/mini-glm.mp4
 
 ### Forecasting Drug-Related Emergency Department Visits
 - Links: [code](https://github.com/eddykang06/staix26_seasthemoment), [challenge](https://statsupai.org/STAIX2026/challenge.html)
