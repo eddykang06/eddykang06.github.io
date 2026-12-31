@@ -2,3 +2,4 @@ _site/
 .obsidian/
 .trash/
 __pycache__/
+.claude/
