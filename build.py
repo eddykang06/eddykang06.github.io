@@ -106,12 +106,19 @@ def link_row(links, indent="            "):
 NAV = [("research", "research"), ("projects", "projects"), ("resume", "resume"), ("blog", "blog/")]
 
 
+def blog_folders():
+    """Posts to build: folders with a main.tex. Drafts (leading _) only with `python build.py --drafts`."""
+    drafts = "--drafts" in sys.argv
+    return [f for f in (CONTENT / "blog").iterdir()
+            if f.is_dir() and (drafts or not f.name.startswith("_")) and (f / "main.tex").is_file()]
+
+
 def topbar(current="", root=""):
     """The bar at the top of every page: the name (links home) on the left, the page tabs on the right.
     `root` is the path back to the site root ("../" from the blog)."""
     tabs = "".join(
         f'          <a href="{root}{href}"' + (' aria-current="page"' if name == current else "") + f">{name}</a>\n"
-        for name, href in NAV
+        for name, href in NAV if name != "blog" or blog_folders()  # no tab (or page) until a post is live
     )
     return (f'      <header class="topbar">\n        <a class="topbar-name" href="{root or "./"}">Eddy Kang</a>\n'
             f'        <nav class="topbar-nav">\n{tabs}        </nav>\n      </header>\n')
@@ -512,11 +519,11 @@ def post_card(p):
 
 
 def build_blog():
+    folders = blog_folders()
+    if not folders:
+        return
     out = OUT / "blog"
     out.mkdir()
-    drafts = "--drafts" in sys.argv  # `python build.py --drafts` also builds _drafts, to preview them locally
-    folders = [f for f in (CONTENT / "blog").iterdir()
-               if f.is_dir() and (drafts or not f.name.startswith("_")) and (f / "main.tex").is_file()]
     template_file = OUT / "pandoc-template.html"
     template_file.write_text(PANDOC_TEMPLATE, encoding="utf-8")
     posts = sorted((parse_post(f, template_file) for f in folders), key=lambda p: p["date"], reverse=True)
